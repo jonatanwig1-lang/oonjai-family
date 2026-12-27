@@ -16,8 +16,8 @@ export default async function handler(req, res) {
 
     const prompt =
       type === 'fruit'
-        ? `ประเมินโภชนาการผลไม้ไทย "${name}" ปริมาณ ${qty} ${unit} ตอบเป็น JSON เท่านั้นในรูปแบบ: {"kcal":number,"carbs":number,"fiber":number,"sugarNote":"string","tip":"string"}`
-        : `ประเมินโภชนาการอาหารไทย "${name}" 1 จาน ตอบเป็น JSON เท่านั้นในรูปแบบ: {"kcal":number,"protein":number,"carbs":number,"fat":number,"sodium":"ต่ำ|ปานกลาง|สูง","allergens":["string"],"tip":"string"}`;
+        ? `ประเมินโภชนาการผลไม้ไทย "${name}" ปริมาณ ${qty} ${unit} ตอบเป็น JSON object เท่านั้น: {"kcal":number,"carbs":number,"fiber":number,"sugarNote":"string","tip":"string"}`
+        : `ประเมินโภชนาการอาหารไทย "${name}" 1 จาน ตอบเป็น JSON object เท่านั้น: {"kcal":number,"protein":number,"carbs":number,"fat":number,"sodium":"ต่ำ|ปานกลาง|สูง","allergens":["string"],"tip":"string"}`;
 
     const response = await fetch(
       `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
@@ -32,9 +32,18 @@ export default async function handler(req, res) {
     );
 
     const data = await response.json();
-    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
-    return res.status(200).json(JSON.parse(text));
+    if (!response.ok) {
+      return res.status(response.status).json({
+        error: data?.error?.message || `Gemini API Error (${response.status})`
+      });
+    }
+
+    let text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    text = text.replace(/```json|```/g, '').trim();
+    const parsed = JSON.parse(text);
+    const result = Array.isArray(parsed) ? parsed[0] : parsed;
+    return res.status(200).json(result);
   } catch (err) {
-    return res.status(500).json({ error: 'ไม่สามารถวิเคราะห์ด้วย AI ได้ในขณะนี้' });
+    return res.status(500).json({ error: `แปลงผลลัพธ์ไม่สำเร็จ: ${err.message}` });
   }
 }
