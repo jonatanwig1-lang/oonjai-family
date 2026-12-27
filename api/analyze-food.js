@@ -1,1 +1,40 @@
+export default async function handler(req, res) {
+  if (req.method !== 'POST') {
+    return res.status(405).json({ error: 'Method not allowed' });
+  }
 
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    return res.status(500).json({ error: 'ยังไม่ได้ตั้งค่า GEMINI_API_KEY บน Vercel' });
+  }
+
+  try {
+    const { type = 'dish', name = '', qty = 1, unit = 'จาน' } = req.body || {};
+    if (!name.trim()) {
+      return res.status(400).json({ error: 'กรุณาระบุชื่ออาหารหรือผลไม้' });
+    }
+
+    const prompt =
+      type === 'fruit'
+        ? `ประเมินโภชนาการผลไม้ไทย "${name}" ปริมาณ ${qty} ${unit} ตอบเป็น JSON เท่านั้นในรูปแบบ: {"kcal":number,"carbs":number,"fiber":number,"sugarNote":"string","tip":"string"}`
+        : `ประเมินโภชนาการอาหารไทย "${name}" 1 จาน ตอบเป็น JSON เท่านั้นในรูปแบบ: {"kcal":number,"protein":number,"carbs":number,"fat":number,"sodium":"ต่ำ|ปานกลาง|สูง","allergens":["string"],"tip":"string"}`;
+
+    const response = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json' }
+        })
+      }
+    );
+
+    const data = await response.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+    return res.status(200).json(JSON.parse(text));
+  } catch (err) {
+    return res.status(500).json({ error: 'ไม่สามารถวิเคราะห์ด้วย AI ได้ในขณะนี้' });
+  }
+}
