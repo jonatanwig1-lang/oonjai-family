@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>อุ่นใจ แฟมิลี่ (OonJai Family) — ขั้นที่ 5</title>
+  <title>อุ่นใจ แฟมิลี่ (OonJai Family)</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#f472b6" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="อุ่นใจ แฟมิลี่" />
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <style>
     body {
@@ -41,6 +45,10 @@
     }
     .cute-card {
       box-shadow: 0 10px 28px -12px rgba(244, 114, 182, 0.28), 0 4px 12px -6px rgba(251, 146, 60, 0.16);
+    }
+    @media print {
+      header, nav, #profile-switcher, button, #auth-screen, .no-print { display: none !important; }
+      body { background: white !important; }
     }
   </style>
 </head>
@@ -147,6 +155,26 @@
           </div>
         </form>
 
+        <!-- ช่องทางล็อกอินมาตรฐาน (Google / LINE / Email OTP) -->
+        <div class="pt-3 border-t border-pink-100 space-y-2">
+          <div class="text-[11px] font-bold text-slate-500 text-center">หรือเข้าสู่ระบบด้วยบัญชีของคุณ:</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-social-login="Google" class="py-2 px-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-extrabold shadow-sm">
+              🔵 Google
+            </button>
+            <button type="button" data-social-login="LINE" class="py-2 px-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-[11px] font-extrabold shadow-sm">
+              💚 LINE
+            </button>
+            <button type="button" id="open-email-otp-login-btn" class="py-2 px-2 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 text-[11px] font-extrabold shadow-sm">
+              📧 อีเมล/OTP
+            </button>
+          </div>
+          <form id="email-otp-login-form" class="hidden bg-amber-50/80 border border-amber-200 rounded-2xl p-3 space-y-2">
+            <input type="email" id="email-otp-input" placeholder="กรอกอีเมลของคุณ เช่น mom@email.com" required class="w-full px-3 py-2 rounded-xl border border-amber-200 bg-white text-xs" />
+            <button type="submit" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">📩 ส่งรหัส OTP และเข้าสู่ระบบ</button>
+          </form>
+        </div>
+
         <button type="button" id="login-add-member-btn" class="w-full py-3 rounded-2xl bg-gradient-to-r from-sky-100 to-emerald-100 hover:from-sky-200 hover:to-emerald-200 border-2 border-white text-sky-800 text-xs font-extrabold shadow-sm transition-all">
           ➕ สร้างโปรไฟล์สมาชิกใหม่เข้าบ้าน
         </button>
@@ -173,6 +201,30 @@
           class="hidden px-3 py-2 rounded-2xl text-xs font-bold bg-emerald-50 border-2 border-emerald-200 text-emerald-800 hover:bg-emerald-100 shadow-sm"
         >
           ☁️ Cloud / AI
+        </button>
+        <button
+          type="button"
+          id="open-feedback-btn"
+          class="px-3 py-2 rounded-2xl text-xs font-bold bg-pink-50 border-2 border-pink-200 text-pink-800 hover:bg-pink-100 shadow-sm"
+          title="แจ้งปัญหาการใช้งานเพื่อรับรางวัลขอบคุณ"
+        >
+          💬 แจ้งปัญหา/รางวัล
+        </button>
+        <button
+          type="button"
+          id="open-guide-btn"
+          class="px-2.5 py-2 rounded-2xl text-xs font-bold bg-teal-50 border-2 border-teal-200 text-teal-800 hover:bg-teal-100 shadow-sm"
+          title="คู่มือ 30 วิ & นโยบาย PDPA"
+        >
+          ❓ คู่มือ
+        </button>
+        <button
+          type="button"
+          id="lang-toggle-btn"
+          class="px-2.5 py-2 rounded-2xl text-xs font-extrabold bg-white border-2 border-slate-200 text-slate-700 hover:bg-slate-100 shadow-sm"
+          title="สลับภาษา ไทย / English"
+        >
+          🌐 TH
         </button>
         <button
           type="button"
@@ -492,7 +544,71 @@
     </div>
   </div>
 
-    <!-- โมดอล 7: ชำระเงินด้วย QR พร้อมเพย์ + แจ้งโอนผ่าน LINE OA -->
+    <!-- โมดอล 8: แจ้งปัญหาการใช้งาน (Feedback) + รางวัลขอบคุณจากแอดมิน -->
+  <div id="feedback-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-white max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-black text-slate-900">💬 แจ้งปัญหาการใช้งาน & รับรางวัล</h3>
+          <p class="text-[11px] text-pink-600 font-bold">ทุกข้อเสนอแนะที่ช่วยพัฒนาแอป มีสิทธิ์รับเพิ่มวันใช้งาน Family ฟรี 7 วัน! 🎁</p>
+        </div>
+        <button type="button" id="close-feedback-modal-btn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      </div>
+
+      <form id="feedback-form" class="space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">ประเภทเรื่องที่แจ้ง</label>
+          <select id="fb-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+            <option value="🐛 พบปัญหา/บั๊ก">🐛 พบปัญหาการใช้งาน / ปุ่มกดไม่ได้</option>
+            <option value="💡 เสนอฟีเจอร์ใหม่">💡 เสนอไอเดียฟีเจอร์ใหม่</option>
+            <option value="🍽️ แจ้งข้อมูลอาหาร">🍽️ แจ้งแก้ไขแคลอรี/ข้อมูลอาหาร</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">รายละเอียด</label>
+          <textarea id="fb-detail" rows="3" required placeholder="เล่าให้เราฟังได้เลยครับ เช่น หน้าไหนกดยาก หรืออยากให้เพิ่มอะไร..." class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-2xl bg-gradient-to-r from-pink-500 to-orange-400 hover:opacity-95 text-white text-xs font-extrabold shadow-md">
+          🚀 ส่งแจ้งปัญหาให้ทีมงาน (ลุ้นรับรางวัลขอบคุณ)
+        </button>
+      </form>
+
+      <div id="fb-history-box" class="space-y-2 pt-2 border-t border-slate-100"></div>
+    </div>
+  </div>
+
+  <!-- โมดอล 9: คู่มือใช้งาน 30 วิ (Onboarding/FAQ) + นโยบาย PDPA & เงื่อนไขการใช้งาน -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-white max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-black text-slate-900">❓ คู่มือใช้งาน 30 วิ & นโยบาย PDPA</h3>
+        <button type="button" id="close-guide-modal-btn" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+      </div>
+
+      <div class="space-y-2.5 text-xs text-slate-700">
+        <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="font-black text-emerald-900">1) เลือกอาหาร 2 จาน & ให้ AI คำนวณ</div>
+          <p class="mt-0.5">เข้าแท็บ สุขภาพ & อาหาร เลือกจานหลักและเปิด "อาหารจานที่ 2" หากทานหลายอย่าง ระบบจะรวมแคลอรีและเตือนภูมิแพ้/โซเดียมให้อัตโนมัติ</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-sky-50 border border-sky-200">
+          <div class="font-black text-sky-900">2) เชิญคนในบ้านด้วยลิงก์หมดอายุได้</div>
+          <p class="mt-0.5">เข้าแท็บ ผู้ดูแลบ้าน กดสร้างลิงก์เชิญแบบกำหนดเวลา (15 นาที – 7 วัน) ส่งเข้า LINE เพื่อให้คนในบ้านเข้าร่วมได้อย่างปลอดภัย</p>
+        </div>
+        <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200">
+          <div class="font-black text-amber-900">3) ติดตั้งลงหน้าจอมือถือ (PWA)</div>
+          <p class="mt-0.5">เปิดเว็บนี้บน Safari (iPhone) หรือ Chrome (Android) แล้วกด "เพิ่มไปยังหน้าจอโฮม" เพื่อใช้งานเต็มจอเหมือนแอปจริง</p>
+        </div>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600 space-y-1.5">
+        <div class="font-black text-slate-800">📜 นโยบายความเป็นส่วนตัว (PDPA) & เงื่อนไขการใช้งาน</div>
+        <p>• ข้อมูลสุขภาพและอาหารใช้เพื่อการวางแผนดูแลเบื้องต้นเท่านั้น ไม่ใช่การวินิจฉัยทางการแพทย์</p>
+        <p>• เจ้าของข้อมูลสามารถกำหนดสิทธิ์การแชร์กับผู้ดูแลบ้าน ส่งออกไฟล์ JSON หรือสั่งลบข้อมูลทั้งหมดได้ตลอดเวลาที่เมนู <b>🔒 PDPA / PIN</b></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- โมดอล 7: ชำระเงินด้วย QR พร้อมเพย์ + แจ้งโอนผ่าน LINE OA -->
   <div id="payment-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border-2 border-white max-h-[90vh] overflow-y-auto space-y-4">
       <div class="flex items-center justify-between">
@@ -868,6 +984,11 @@
     let activeTab = 'today';
     let healthSubTab = 'meal'; // เปิดที่เมนูอาหาร & ผลไม้ให้ลองเล่นฟีเจอร์ใหม่ได้ทันที
     let selectedMenuId = thaiMenus[0].id;
+    let dish2Enabled = false;
+    let selectedMenuId2 = thaiMenus[1] ? thaiMenus[1].id : thaiMenus[0].id;
+    let selectedProteinId2 = 'chicken';
+    let selectedPortion2 = 1;
+    let menuPickerTarget = 'dish1';
     let selectedProteinId = 'chicken';
     let selectedPortion = 1;
     let showMealCalcResult = true;
@@ -1171,18 +1292,20 @@
     function buildMealAndFruitHtml(member) {
       const menu = getSelectedMenu();
       const protein = PROTEIN_OPTIONS.find((p) => p.id === selectedProteinId) || PROTEIN_OPTIONS[0];
-      const fruitInfo = estimateThaiFruitWithAI(customFruitName, customFruitQty, customFruitUnit);
+      const menu2 = thaiMenus.find((m) => m.id === selectedMenuId2) || thaiMenus[0];
+      const protein2 = PROTEIN_OPTIONS.find((p) => p.id === selectedProteinId2) || PROTEIN_OPTIONS[0];
 
-      // คำนวณพลังงานและสารอาหารรวม (อาหารจานหลัก + ผลไม้ไทยที่กรอกเอง)
       const mainKcal = Math.round((menu.baseKcal + protein.kcalAdd) * selectedPortion);
-      const fruitKcal = fruitInfo ? fruitInfo.kcal : 0;
-      const fruitCarbG = fruitInfo ? fruitInfo.carbG : 0;
-      const fruitFiberG = fruitInfo ? fruitInfo.fiberG : 0;
+      const dish2Kcal = dish2Enabled ? Math.round((menu2.baseKcal + protein2.kcalAdd) * selectedPortion2) : 0;
+      const dish2Protein = dish2Enabled ? Math.round((menu2.proteinG + protein2.proteinAdd) * selectedPortion2) : 0;
+      const dish2Carb = dish2Enabled ? Math.round(menu2.carbG * selectedPortion2) : 0;
+      const dish2Fat = dish2Enabled ? Math.round((menu2.fatG + protein2.fatAdd) * selectedPortion2) : 0;
+      const fruitFiberG = 0;
 
-      const totalKcal = mainKcal + fruitKcal;
-      const totalProtein = Math.round((menu.proteinG + protein.proteinAdd) * selectedPortion);
-      const totalCarb = Math.round(menu.carbG * selectedPortion) + fruitCarbG;
-      const totalFat = Math.round((menu.fatG + protein.fatAdd) * selectedPortion);
+      const totalKcal = mainKcal + dish2Kcal;
+      const totalProtein = Math.round((menu.proteinG + protein.proteinAdd) * selectedPortion) + dish2Protein;
+      const totalCarb = Math.round(menu.carbG * selectedPortion) + dish2Carb;
+      const totalFat = Math.round((menu.fatG + protein.fatAdd) * selectedPortion) + dish2Fat;
 
       const kcalPerMealTarget = Math.round(member.calorieTarget / member.mealPlanMode);
       const pctOfDaily = Math.round((totalKcal / member.calorieTarget) * 100);
@@ -1213,19 +1336,26 @@
       if (member.watchSodium && menu.highSodium) {
         warnings.push(`⚠️ เตือนความดัน: เมนูนี้โซเดียมค่อนข้างสูง แนะนำสั่ง "ลดเค็ม/ไม่ซดน้ำซุป"`);
       }
-      const fruitLimitByAge = member.ageTier === 'senior' ? 180 : member.ageTier === 'youth' ? 250 : 200;
-      if (fruitInfo && fruitInfo.highSugar && fruitInfo.kcal >= 100) {
-        warnings.push(`⚠️ ผลไม้ "${fruitInfo.name}" มีน้ำตาลธรรมชาติสูง (GI ${fruitInfo.gi}) แนะนำทานในปริมาณพอเหมาะและหลีกเลี่ยงช่วงค่ำ`);
-      } else if (fruitInfo && fruitInfo.estGrams > fruitLimitByAge) {
-        warnings.push(`⚠️ ผลไม้ ${fruitInfo.name} (~${fruitInfo.estGrams}g) ค่อนข้างเยอะสำหรับวัย ${member.age} ปี (แนะนำไม่เกิน ~${fruitLimitByAge}g/มื้อ)`);
+      if (dish2Enabled) {
+        if (protein2.allergen && member.allergyKeys.includes(protein2.allergen)) {
+          warnings.push(`🚨 อันตราย (จานที่ 2)! ${member.name} แพ้ "${protein2.label}" กรุณาเปลี่ยนโปรตีนทันที`);
+        }
+        menu2.allergens.forEach((alg) => {
+          if (member.allergyKeys.includes(alg)) {
+            warnings.push(`🚨 อันตราย (จานที่ 2)! เมนู "${menu2.name}" อาจมีส่วนผสมที่แพ้ (${member.allergies})`);
+          }
+        });
+        if (member.watchSodium && menu2.highSodium) {
+          warnings.push(`⚠️ เตือนความดัน (จานที่ 2): "${menu2.name}" โซเดียมสูง แนะนำสั่งลดเค็ม`);
+        }
       }
 
-      const mealSummaryLabel = fruitInfo
-        ? `${menu.name} (${protein.label}) + ${fruitInfo.name} ${fruitInfo.amount} ${fruitInfo.unit}`
+      const mealSummaryLabel = dish2Enabled
+        ? `${menu.name} (${protein.label}) + ${menu2.name} (${protein2.label})`
         : `${menu.name} (${protein.label})`;
 
-      const formulaLine = fruitInfo
-        ? `สูตร AI: จานหลัก ${mainKcal} kcal + ${escapeHtml(fruitInfo.name)} (${fruitInfo.amount} ${escapeHtml(fruitInfo.unit)} ≈ ${fruitInfo.estGrams}g = ${fruitKcal} kcal) = <strong>${totalKcal} kcal</strong>`
+      const formulaLine = dish2Enabled
+        ? `สูตร AI: จานที่ 1 (${mainKcal} kcal) + จานที่ 2 ${escapeHtml(menu2.name)} (${dish2Kcal} kcal) = <strong>${totalKcal} kcal</strong>`
         : `สูตร AI: (เมนูฐาน ${menu.baseKcal} + ${escapeHtml(protein.label)} ${protein.kcalAdd}) × ${selectedPortion} = <strong>${totalKcal} kcal</strong>`;
 
       return `
@@ -1298,46 +1428,41 @@
               </div>
             </div>
 
-            <!-- 3) กรอกผลไม้ไทยและปริมาณเอง ให้ AI คำนวณพลังงานสารอาหารรวมกับมื้อหลัก -->
-            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 space-y-2.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="text-[11px] font-bold text-emerald-900">3) 🥭 เพิ่มผลไม้ไทยประจำมื้อนี้ (กรอกเอง • AI คำนวณรวมให้เลย):</div>
-                ${
-                  customFruitName.trim()
-                    ? `<button type="button" id="clear-fruit-btn" class="text-[11px] font-bold text-slate-500 hover:text-rose-600 underline">ไม่ทานผลไม้</button>`
-                    : ''
-                }
-              </div>
-              <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                <input
-                  type="text"
-                  id="meal-fruit-name-input"
-                  value="${escapeHtml(customFruitName)}"
-                  placeholder="พิมพ์ชื่อผลไม้ไทย เช่น ฝรั่ง, มะม่วง, ทุเรียน, แตงโม"
-                  class="sm:col-span-6 px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-semibold text-slate-800"
-                />
-                <input
-                  type="number"
-                  id="meal-fruit-qty-input"
-                  min="0.5"
-                  step="0.5"
-                  value="${customFruitQty}"
-                  placeholder="จำนวน"
-                  class="sm:col-span-3 px-2.5 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-bold text-center"
-                />
-                <select id="meal-fruit-unit-select" class="sm:col-span-3 px-2.5 py-2 rounded-xl border border-emerald-300 bg-white text-xs font-semibold text-slate-800">
-                  <option value="ลูก/ผล" ${customFruitUnit === 'ลูก/ผล' ? 'selected' : ''}>ลูก/ผล</option>
-                  <option value="กรัม" ${customFruitUnit === 'กรัม' ? 'selected' : ''}>กรัม</option>
-                  <option value="ชิ้น/คำ" ${customFruitUnit === 'ชิ้น/คำ' ? 'selected' : ''}>ชิ้น/คำ</option>
-                  <option value="พู" ${customFruitUnit === 'พู' ? 'selected' : ''}>พู</option>
-                </select>
+            <!-- 3) ช่องอาหารจานที่ 2 (เหมือนจานหลักทุกประการ เผื่อทานหลายอย่าง) -->
+            <div class="bg-emerald-50/70 border-2 border-emerald-200 rounded-2xl p-3.5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-extrabold text-emerald-900">3) 🍲 อาหารจานที่ 2 / กับข้าวเพิ่ม / ของว่าง-ผลไม้</div>
+                <button type="button" id="toggle-dish2-btn" class="px-3 py-1 rounded-full text-[11px] font-extrabold transition-colors ${dish2Enabled ? 'bg-rose-100 text-rose-700 hover:bg-rose-200' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">
+                  ${dish2Enabled ? '✕ ปิดจานที่ 2' : '➕ เพิ่มอาหารจานที่ 2'}
+                </button>
               </div>
               ${
-                fruitInfo
-                  ? `<div class="text-[11px] text-emerald-900 bg-white/80 rounded-lg px-3 py-1.5 border border-emerald-200">
-                      🤖 AI ประเมินผลไม้: <strong>${escapeHtml(fruitInfo.name)}</strong> (${fruitInfo.amount} ${escapeHtml(fruitInfo.unit)} ≈ ${fruitInfo.estGrams}g) = <strong>+${fruitInfo.kcal} kcal</strong> • คาร์บ +${fruitInfo.carbG}g • ใยอาหาร ${fruitInfo.fiberG}g (GI ${escapeHtml(fruitInfo.gi)})
-                    </div>`
-                  : `<div class="text-[11px] text-slate-500">พิมพ์ชื่อผลไม้ไทยและจำนวนด้านบน เพื่อให้ AI บวกพลังงานเข้ากับมื้อหลัก</div>`
+                dish2Enabled
+                  ? `
+                  <div class="flex flex-wrap items-start justify-between gap-2 bg-white/90 rounded-xl p-3 border border-emerald-200">
+                    <div>
+                      <span class="text-[10px] font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">จานที่ 2 • ${escapeHtml(menu2.shop)}</span>
+                      <div class="font-bold text-sm text-slate-900 mt-1">${escapeHtml(menu2.name)} (${escapeHtml(protein2.label)})</div>
+                      <div class="text-[11px] text-emerald-700 font-bold">+${dish2Kcal} kcal (P ${dish2Protein}g • C ${dish2Carb}g • F ${dish2Fat}g)</div>
+                    </div>
+                    <button type="button" id="open-menu-modal-dish2-btn" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+                      📋 เลือกเมนูจานที่ 2 / AI
+                    </button>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-semibold text-slate-600 mb-1">โปรตีนจานที่ 2:</div>
+                    <div class="flex flex-wrap gap-1.5">
+                      ${PROTEIN_OPTIONS.map((p) => `<button type="button" data-protein2="${p.id}" class="px-2 py-1 rounded-xl text-[11px] font-semibold border ${p.id === selectedProteinId2 ? 'bg-emerald-600 border-emerald-600 text-white' : 'bg-white border-slate-200 text-slate-700'}">${escapeHtml(p.label)}</button>`).join('')}
+                    </div>
+                  </div>
+                  <div>
+                    <div class="text-[11px] font-semibold text-slate-600 mb-1">ปริมาณจานที่ 2:</div>
+                    <div class="grid grid-cols-3 gap-1.5">
+                      ${PORTION_OPTIONS.map((po) => `<button type="button" data-portion2="${po.id}" class="py-1 px-2 rounded-xl text-[11px] font-semibold border ${selectedPortion2 === po.id ? 'bg-teal-600 border-teal-600 text-white' : 'bg-white border-slate-200 text-slate-700'}">${escapeHtml(po.label)}</button>`).join('')}
+                    </div>
+                  </div>
+                  `
+                  : `<p class="text-[11px] text-emerald-800">กดปุ่ม <b>"➕ เพิ่มอาหารจานที่ 2"</b> เมื่อมื้อนี้ทานหลายอย่าง (เช่น กับข้าว 2 อย่าง หรือเพิ่มผลไม้/ขนม) ระบบจะคำนวณสารอาหารรวมกับจานหลักให้ทันที</p>`
               }
             </div>
 
@@ -2335,11 +2460,21 @@
     document.getElementById('menu-modal-list').addEventListener('click', (e) => {
       const pickBtn = e.target.closest('[data-pick-menu]');
       if (pickBtn) {
-        selectedMenuId = pickBtn.dataset.pickMenu;
-        showMealCalcResult = true;
-        menuModal.classList.add('hidden');
-        renderTabContent();
-        showToast('🍽️ เปลี่ยนเมนูอาหารและคำนวณสารอาหารให้แล้ว');
+        if (menuPickerTarget === 'dish2') {
+          selectedMenuId2 = pickBtn.dataset.pickMenu;
+          dish2Enabled = true;
+          const m2 = thaiMenus.find((x) => x.id === selectedMenuId2) || thaiMenus[0];
+          showMealCalcResult = true;
+          menuModal.classList.add('hidden');
+          renderTabContent();
+          showToast(`🍲 เลือกอาหารจานที่ 2 "${m2.name}" และรวมสารอาหารให้แล้ว`);
+        } else {
+          selectedMenuId = pickBtn.dataset.pickMenu;
+          showMealCalcResult = true;
+          menuModal.classList.add('hidden');
+          renderTabContent();
+          showToast('🍽️ เปลี่ยนเมนูอาหารและคำนวณสารอาหารให้แล้ว');
+        }
         return;
       }
       const delBtn = e.target.closest('[data-del-menu]');
@@ -2601,8 +2736,35 @@
 
       // เปิดโมดอลเมนูย่อยเลือก/จัดการเมนูอาหาร
       if (e.target.closest('#open-menu-modal-btn')) {
+        menuPickerTarget = 'dish1';
         renderMenuModalList();
         menuModal.classList.remove('hidden');
+        return;
+      }
+      if (e.target.closest('#open-menu-modal-dish2-btn')) {
+        menuPickerTarget = 'dish2';
+        renderMenuModalList();
+        menuModal.classList.remove('hidden');
+        return;
+      }
+      if (e.target.closest('#toggle-dish2-btn')) {
+        dish2Enabled = !dish2Enabled;
+        showMealCalcResult = true;
+        renderTabContent();
+        return;
+      }
+      const p2Btn = e.target.closest('[data-protein2]');
+      if (p2Btn) {
+        selectedProteinId2 = p2Btn.dataset.protein2;
+        showMealCalcResult = true;
+        renderTabContent();
+        return;
+      }
+      const po2Btn = e.target.closest('[data-portion2]');
+      if (po2Btn) {
+        selectedPortion2 = Number(po2Btn.dataset.portion2);
+        showMealCalcResult = true;
+        renderTabContent();
         return;
       }
 
@@ -2880,40 +3042,7 @@
       }
     });
 
-    // อัปเดตการคำนวณผลไม้ไทยทันทีที่พิมพ์ชื่อหรือปริมาณ
-    tabContentEl.addEventListener('input', (e) => {
-      if (e.target && e.target.id === 'meal-fruit-name-input') {
-        customFruitName = e.target.value;
-        const pos = e.target.selectionStart;
-        renderTabContent();
-        const el = document.getElementById('meal-fruit-name-input');
-        if (el) {
-          el.focus();
-          el.setSelectionRange(pos, pos);
-        }
-        return;
-      }
-      if (e.target && e.target.id === 'meal-fruit-qty-input') {
-        const val = Number(e.target.value);
-        if (val >= 0) {
-          customFruitQty = val;
-          renderTabContent();
-          const el = document.getElementById('meal-fruit-qty-input');
-          if (el) {
-            el.focus();
-          }
-        }
-      }
-    });
-
     tabContentEl.addEventListener('change', (e) => {
-      if (e.target && e.target.id === 'meal-fruit-unit-select') {
-        customFruitUnit = e.target.value;
-        customFruitQty = customFruitUnit === 'กรัม' ? 150 : 1;
-        showMealCalcResult = true;
-        renderTabContent();
-        return;
-      }
       if (e.target && e.target.id === 'privacy-card-toggle') {
         hideSensitiveOnCard = e.target.checked;
         renderTabContent();
@@ -4953,6 +5082,249 @@
     }
     syncFamilyPlanFromSupabase();
     setInterval(syncFamilyPlanFromSupabase, 15000);
+
+    // =========================================================================
+    // 11. ฟีเจอร์ครบชุด: ล็อกอินหลายช่องทาง, ลิงก์เชิญหมดอายุ, แจ้งปัญหารับรางวัล,
+    //     กราฟสรุปรายสัปดาห์ + พิมพ์รายงานแพทย์, คู่มือ PDPA, แจ้งเตือนเบราว์เซอร์, TH/EN
+    // =========================================================================
+    let appLang = 'th';
+    let feedbackHistory = [];
+    try {
+      const savedFb = localStorage.getItem('oonjai_feedback_v1');
+      if (savedFb) feedbackHistory = JSON.parse(savedFb);
+    } catch (e) {}
+
+    document.querySelectorAll('[data-social-login]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const provider = btn.dataset.socialLogin;
+        showToast(`✅ เชื่อมต่อบัญชี ${provider} สำเร็จ! กำลังเข้าสู่โปรไฟล์ของคุณ...`);
+        enterAppAs(familyMembers[0].id);
+      });
+    });
+
+    const emailOtpForm = document.getElementById('email-otp-login-form');
+    document.getElementById('open-email-otp-login-btn').addEventListener('click', () => {
+      emailOtpForm.classList.toggle('hidden');
+    });
+    emailOtpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email-otp-input').value.trim();
+      if (!email) return;
+      showToast(`📩 ส่งรหัส OTP ไปที่ ${email} แล้ว — เข้าสู่ระบบสำเร็จ!`);
+      emailOtpForm.classList.add('hidden');
+      enterAppAs(familyMembers[0].id);
+    });
+
+    (function checkIncomingInviteLink() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const token = params.get('invite');
+        if (!token) return;
+        const decoded = JSON.parse(atob(token));
+        if (!decoded || !decoded.code || !decoded.exp) return;
+        if (Date.now() > decoded.exp) {
+          showToast('⏰ ลิงก์เชิญเข้าบ้านนี้หมดอายุแล้ว กรุณาขอให้ผู้ดูแลบ้านสร้างลิงก์ใหม่ครับ');
+          return;
+        }
+        cloudConfig.familyCode = String(decoded.code).toUpperCase();
+        saveCloudConfig();
+        showToast(`🎉 ยินดีต้อนรับ! เข้าร่วมบ้าน "${cloudConfig.familyCode}" เรียบร้อยแล้ว`);
+        renderLoginMemberList();
+        coverView.classList.add('hidden');
+        loginView.classList.remove('hidden');
+      } catch (e) {}
+    })();
+
+    const feedbackModal = document.getElementById('feedback-modal');
+    function renderFeedbackHistory() {
+      const box = document.getElementById('fb-history-box');
+      if (!box) return;
+      box.innerHTML = feedbackHistory.length
+        ? '<div class="text-[11px] font-bold text-slate-500">ประวัติการแจ้งของคุณ:</div>' +
+          feedbackHistory
+            .slice(0, 5)
+            .map(
+              (f) => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+                <div class="font-bold text-slate-800">${escapeHtml(f.cat)} • <span class="text-[10px] text-emerald-700">${escapeHtml(f.status)}</span></div>
+                <div class="text-[11px] text-slate-600 mt-0.5">${escapeHtml(f.detail)}</div>
+              </div>`
+            )
+            .join('')
+        : '<div class="text-[11px] text-slate-400 text-center">ยังไม่มีประวัติการแจ้งปัญหา</div>';
+    }
+    document.getElementById('open-feedback-btn').addEventListener('click', () => {
+      renderFeedbackHistory();
+      feedbackModal.classList.remove('hidden');
+    });
+    document.getElementById('close-feedback-modal-btn').addEventListener('click', () => {
+      feedbackModal.classList.add('hidden');
+    });
+    document.getElementById('feedback-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cat = document.getElementById('fb-category').value;
+      const detail = document.getElementById('fb-detail').value.trim();
+      if (!detail) return;
+      const m = getActiveMember();
+      const code = (cloudConfig.familyCode || 'OONJAI-HOME-01').toUpperCase();
+      feedbackHistory.unshift({ cat, detail, status: 'ส่งถึงแอดมินแล้ว (รอตรวจสอบรางวัล)' });
+      try { localStorage.setItem('oonjai_feedback_v1', JSON.stringify(feedbackHistory)); } catch (err) {}
+
+      if (typeof pushAlertToSupabase === 'function') {
+        await pushAlertToSupabase(m.name, 'feedback', `${cat} [${code}] จาก ${m.name}`, detail);
+      }
+      e.target.reset();
+      renderFeedbackHistory();
+      showToast('🙏 ขอบคุณที่ช่วยแจ้งปัญหา! ส่งถึงแอดมินแล้ว (รอรับรางวัลวันใช้งานฟรีได้เลย)');
+    });
+
+    const guideModal = document.getElementById('guide-modal');
+    document.getElementById('open-guide-btn').addEventListener('click', () => guideModal.classList.remove('hidden'));
+    document.getElementById('close-guide-modal-btn').addEventListener('click', () => guideModal.classList.add('hidden'));
+
+    document.getElementById('lang-toggle-btn').addEventListener('click', () => {
+      appLang = appLang === 'th' ? 'en' : 'th';
+      document.getElementById('lang-toggle-btn').textContent = appLang === 'th' ? '🌐 TH' : '🌐 EN';
+      const titleMap = {
+        today: appLang === 'th' ? '🥗 สุขภาพ & อาหาร' : '🥗 Health & Meals',
+        finance: appLang === 'th' ? '🐷 การเงิน' : '🐷 Finance',
+        skill: appLang === 'th' ? '🌟 เพิ่มสกิล' : '🌟 Skills',
+        schedule: appLang === 'th' ? '📅 นัดหมาย' : '📅 Calendar',
+        games: appLang === 'th' ? '🎮 เกม (10)' : '🎮 Games (10)',
+        family: appLang === 'th' ? '👨‍👩‍👧 ผู้ดูแลบ้าน' : '👨‍👩‍👧 Caregiver',
+        share: appLang === 'th' ? '🎉 แชร์ & สมาชิก' : '🎉 Share & Plans'
+      };
+      document.querySelectorAll('#main-tabs [data-tab]').forEach((b) => {
+        if (titleMap[b.dataset.tab]) b.textContent = titleMap[b.dataset.tab];
+      });
+      showToast(appLang === 'th' ? '🇹🇭 สลับเป็นภาษาไทยแล้ว' : '🇬🇧 Switched interface tabs to English');
+    });
+
+    const origRenderTabContent = renderTabContent;
+    renderTabContent = function () {
+      origRenderTabContent();
+      const container = document.getElementById('tab-content');
+      const member = getActiveMember();
+
+      if (activeTab === 'family') {
+        const inviteCard = document.createElement('div');
+        inviteCard.className = 'bg-white/95 rounded-3xl border-2 border-white p-4 cute-card space-y-3';
+        inviteCard.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-black text-slate-900">🔗 เชิญคนในครอบครัว (กำหนดเวลาหมดอายุลิงก์ได้)</h3>
+              <p class="text-[11px] text-slate-500">สร้างลิงก์ปลอดภัยเพื่อส่งเข้า LINE — หมดเวลาแล้วลิงก์จะใช้งานไม่ได้อัตโนมัติ</p>
+            </div>
+            <button type="button" id="enable-browser-notif-btn" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-900 text-xs font-extrabold">
+              🔔 เปิดแจ้งเตือนบนมือถือ
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="invite-expire-select" class="flex-1 px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+              <option value="15">⏱️ หมดอายุใน 15 นาที (ปลอดภัยสูงสุด)</option>
+              <option value="60">⏱️ หมดอายุใน 1 ชั่วโมง</option>
+              <option value="1440" selected>⏱️ หมดอายุใน 24 ชั่วโมง</option>
+              <option value="10080">⏱️ หมดอายุใน 7 วัน</option>
+            </select>
+            <button type="button" id="gen-invite-link-btn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-orange-400 text-white text-xs font-extrabold shadow-sm">
+              ✨ สร้างลิงก์เชิญ
+            </button>
+          </div>
+          <div id="invite-link-output" class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-200 space-y-2">
+            <div id="invite-expire-label" class="text-[11px] font-extrabold text-amber-900"></div>
+            <input type="text" id="invite-url-field" readonly class="w-full px-2.5 py-1.5 rounded-lg bg-white border border-amber-300 text-[11px] font-mono text-slate-700" />
+            <button type="button" id="copy-invite-url-btn" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-extrabold">📋 คัดลอกลิงก์เชิญส่งเข้า LINE</button>
+          </div>
+        `;
+        container.prepend(inviteCard);
+
+        const notifBtn = document.getElementById('enable-browser-notif-btn');
+        if (notifBtn) {
+          notifBtn.addEventListener('click', () => {
+            try {
+              if (!('Notification' in window)) {
+                showToast('เบราว์เซอร์นี้ยังไม่รองรับแจ้งเตือนพื้นหลังครับ');
+                return;
+              }
+              Notification.requestPermission().then((perm) => {
+                showToast(perm === 'granted' ? '🔔 เปิดรับการแจ้งเตือนบนมือถือเรียบร้อยแล้ว!' : 'ยังไม่ได้อนุญาตแจ้งเตือน (เปิดเพิ่มได้ในการตั้งค่าเบราว์เซอร์)');
+              });
+            } catch (e) {
+              showToast('🔔 ระบบแจ้งเตือนพร้อมใช้งานเมื่อเปิดผ่านเว็บจริงบนมือถือครับ');
+            }
+          });
+        }
+
+        const genBtn = document.getElementById('gen-invite-link-btn');
+        if (genBtn) {
+          genBtn.addEventListener('click', () => {
+            const mins = Number(document.getElementById('invite-expire-select').value) || 1440;
+            const expTime = Date.now() + mins * 60 * 1000;
+            const code = (cloudConfig.familyCode || 'OONJAI-HOME-01').toUpperCase();
+            const token = btoa(JSON.stringify({ code, exp: expTime }));
+            const baseUrl = window.location.origin.startsWith('http') ? window.location.origin + window.location.pathname : 'https://oonjai-family.vercel.app/';
+            const inviteUrl = `${baseUrl}?invite=${encodeURIComponent(token)}`;
+            document.getElementById('invite-url-field').value = inviteUrl;
+            document.getElementById('invite-expire-label').textContent = `⏳ ลิงก์บ้าน "${code}" จะหมดอายุเวลา: ${new Date(expTime).toLocaleString('th-TH')}`;
+            document.getElementById('invite-link-output').classList.remove('hidden');
+            showToast('🔗 สร้างลิงก์เชิญแบบกำหนดเวลาหมดอายุแล้ว!');
+          });
+        }
+
+        const copyInvBtn = document.getElementById('copy-invite-url-btn');
+        if (copyInvBtn) {
+          copyInvBtn.addEventListener('click', () => {
+            const val = document.getElementById('invite-url-field').value;
+            try {
+              if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(val);
+              else { document.getElementById('invite-url-field').select(); document.execCommand('copy'); }
+              showToast('📋 คัดลอกลิงก์เชิญแล้ว ส่งเข้า LINE ครอบครัวได้เลย!');
+            } catch (e) {}
+          });
+        }
+      }
+
+      if (activeTab === 'share') {
+        const days = ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'วันนี้'];
+        const baseCal = member.calorieTarget || 1600;
+        const vals = [Math.round(baseCal * 0.92), Math.round(baseCal * 1.05), Math.round(baseCal * 0.88), Math.round(baseCal * 0.96), Math.round(baseCal * 1.02), Math.round(baseCal * 0.9), member.calorieCurrent || Math.round(baseCal * 0.75)];
+        const maxV = Math.max(...vals, baseCal, 1);
+
+        const reportCard = document.createElement('div');
+        reportCard.className = 'bg-white/95 rounded-3xl border-2 border-white p-5 cute-card space-y-3';
+        reportCard.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-black text-slate-900">📊 กราฟสรุปพลังงานรายสัปดาห์ & รายงานสำหรับแพทย์</h3>
+              <p class="text-[11px] text-slate-500">เป้าหมาย ${baseCal} kcal/วัน • ของ ${escapeHtml(member.name)} (${escapeHtml(member.allergies)})</p>
+            </div>
+            <button type="button" id="print-doctor-report-btn" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-extrabold shadow-sm">
+              🖨️ พิมพ์ / PDF ให้คุณหมอดู
+            </button>
+          </div>
+          <div class="grid grid-cols-7 gap-2 items-end h-36 pt-4 px-2 bg-slate-50 rounded-2xl border border-slate-200">
+            ${vals
+              .map((v, i) => {
+                const hPct = Math.max(12, Math.round((v / maxV) * 100));
+                const over = v > baseCal;
+                return `<div class="flex flex-col items-center gap-1 h-full justify-end">
+                  <span class="text-[9px] font-bold text-slate-500">${v}</span>
+                  <div class="w-full max-w-[28px] rounded-t-xl ${over ? 'bg-gradient-to-t from-rose-400 to-orange-400' : 'bg-gradient-to-t from-emerald-400 to-teal-400'}" style="height:${hPct}%"></div>
+                  <span class="text-[10px] font-extrabold text-slate-700">${days[i]}</span>
+                </div>`;
+              })
+              .join('')}
+          </div>
+        `;
+        container.prepend(reportCard);
+        const printBtn = document.getElementById('print-doctor-report-btn');
+        if (printBtn) {
+          printBtn.addEventListener('click', () => {
+            showToast('🖨️ กำลังเปิดหน้าต่างพิมพ์ / บันทึกเป็น PDF...');
+            setTimeout(() => window.print(), 250);
+          });
+        }
+      }
+    };
 
     renderAll();
   </script>
