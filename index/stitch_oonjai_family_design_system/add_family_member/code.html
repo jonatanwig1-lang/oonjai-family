@@ -1,0 +1,530 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เพิ่มสมาชิกครอบครัว — อุ่นใจ แฟมิลี่ (OonJai Family)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FAF8F5',
+        'pure-white': '#FFFFFF',
+        'warm-border': '#EDE8E0',
+        'forest-sage': '#1F5E4B',
+        'terracotta-coral': '#E06A4B',
+        'sos-crimson': '#D9383A',
+        'primary': '#1F5E4B',
+        'primary-pressed': '#174A3B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B0F0D7',
+        'on-primary-container': '#002117',
+        'secondary': '#E06A4B',
+        'on-secondary': '#1B1C1A',
+        'secondary-container': '#FFEDE9',
+        'on-secondary-container': '#3C0800',
+        'surface': '#FAF8F5',
+        'on-surface': '#242A27',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F0ED',
+        'surface-container': '#EDE8E0',
+        'on-surface-variant': '#474745',
+        'outline': '#777775',
+        'outline-variant': '#EDE8E0',
+        'success': '#2F7A5B',
+        'on-success': '#FFFFFF',
+        'warning': '#B87928',
+        'on-warning': '#1B1C1A',
+        'warning-container': '#FEF3E2',
+        'on-warning-container': '#4A2E05',
+        'info': '#467A91',
+        'on-info': '#FFFFFF',
+        'info-container': '#E6F1F5',
+        'on-info-container': '#163340',
+        'disabled': '#B9BDB9',
+        'on-disabled': '#242A27',
+        'error': '#D9383A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410004',
+        'primary-10': '#002117',
+        'primary-30': '#0C503E',
+        'primary-90': '#B0F0D7',
+        'primary-95': '#BEFEE5',
+        'secondary-10': '#3C0800',
+        'secondary-90': '#FFDBD2',
+        'secondary-95': '#FFEDE9',
+        'neutral-10': '#242A27',
+        'neutral-30': '#474745',
+        'neutral-50': '#777775',
+        'neutral-90': '#E4E2DF',
+        'neutral-95': '#F2F0ED',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+        'card-padding': '20px',
+        'tap-target': '56px',
+      },
+      fontFamily: {
+        'display': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[480px] mx-auto bg-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-6 pb-4 flex items-center gap-3">
+      <a href="../family-members/FamilyMemberList.html" aria-label="กลับหน้ารายชื่อสมาชิก" class="w-12 h-12 bg-pure-white text-on-surface border border-warm-border rounded-full inline-flex items-center justify-center shrink-0 hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary">ครอบครัววัฒนากูล · เพิ่มสมาชิก</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">เพิ่มสมาชิกครอบครัว</h1>
+      </div>
+    </header>
+
+    <!-- Main Form -->
+    <main class="px-page-margin flex flex-col gap-5 flex-1">
+      <article class="w-full bg-pure-white border border-warm-border rounded-lg p-card-padding shadow-[0_8px_24px_-4px_rgba(27,28,26,0.06),0_2px_6px_-1px_rgba(27,28,26,0.03)] flex flex-col gap-4">
+
+        <div class="flex flex-col gap-1.5">
+          <label for="member-name" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">ชื่อ-นามสกุล</label>
+          <input id="member-name" type="text" placeholder="เช่น คุณน้าเล็ก สุขสันต์" class="w-full min-h-[48px] px-4 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="member-relation" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">ความสัมพันธ์</label>
+            <select id="member-relation" class="w-full min-h-[48px] px-3 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+              <option value="คุณแม่ / คุณยาย">คุณแม่ / คุณยาย</option>
+              <option value="คุณพ่อ / คุณตา">คุณพ่อ / คุณตา</option>
+              <option value="คู่สมรส">คู่สมรส</option>
+              <option value="บุตร / หลาน">บุตร / หลาน</option>
+              <option value="น้า / อา / ผู้ช่วยดูแล">น้า / อา / ผู้ช่วยดูแล</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="member-age" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">อายุ (ปี)</label>
+            <input id="member-age" type="number" min="1" max="110" placeholder="เช่น 68" class="w-full min-h-[48px] px-4 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-mono text-mono-md focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="member-role" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">บทบาทในวงครอบครัว</label>
+          <select id="member-role" class="w-full min-h-[48px] px-3 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            <option value="senior">ผู้สูงอายุ (เปิดโหมดตัวอักษรใหญ่)</option>
+            <option value="caregiver">ผู้ดูแลร่วม (ช่วยเตือนยา/ดูค่าสุขภาพ)</option>
+            <option value="minor">ผู้เยาว์ (ดูแลสิทธิ์โดยผู้ปกครอง)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="member-phone" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">เบอร์โทรศัพท์ (สำหรับส่งคำเชิญ)</label>
+          <input id="member-phone" type="tel" placeholder="08X-XXX-XXXX" class="w-full min-h-[48px] px-4 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-mono text-mono-md focus:border-primary focus:ring-primary">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="member-blood" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">กรุ๊ปเลือด</label>
+            <select id="member-blood" class="w-full min-h-[48px] px-3 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+              <option value="ยังไม่ระบุ">ยังไม่ระบุ</option>
+              <option value="O Rh+">O Rh+</option>
+              <option value="A Rh+">A Rh+</option>
+              <option value="B Rh+">B Rh+</option>
+              <option value="AB Rh+">AB Rh+</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="member-allergy" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">ประวัติแพ้ยา</label>
+            <input id="member-allergy" type="text" placeholder="เช่น ไม่มี / Penicillin" class="w-full min-h-[48px] px-3 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+
+        <!-- Validation Error State -->
+        <div id="add-error" hidden role="alert" class="bg-error-container text-on-error-container rounded-DEFAULT p-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+          <span id="add-error-text" data-design-text-token="label-md" class="font-label text-label-md">กรุณากรอกชื่อ-นามสกุลและอายุให้ถูกต้อง</span>
+        </div>
+
+        <!-- Loading State -->
+        <div id="add-loading" hidden role="status" class="bg-info-container text-on-info-container rounded-DEFAULT p-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">hourglass_top</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">กำลังบันทึกข้อมูลสมาชิกเข้าสู่วงครอบครัว...</span>
+        </div>
+
+        <!-- Success State -->
+        <div id="add-success" hidden role="status" class="bg-primary-95 text-on-primary-container rounded-DEFAULT p-3 flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">check_circle</span>
+            <span id="add-success-text" data-design-text-token="label-md" class="font-label text-label-md">เพิ่มสมาชิกเรียบร้อยแล้ว!</span>
+          </div>
+          <a id="back-to-family-btn" href="../family-members/FamilyMemberList.html?added=1" class="w-full min-h-[48px] px-4 bg-primary text-on-primary rounded-md inline-flex items-center justify-center font-label text-label-md hover:bg-primary-pressed">
+            กลับไปดูครอบครัว
+          </a>
+        </div>
+
+        <button id="save-member-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-tap-target px-6 bg-primary text-on-primary rounded-md inline-flex items-center justify-center gap-2 hover:bg-primary-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">บันทึกและเพิ่มเข้าวงครอบครัว</span>
+        </button>
+
+      </article>
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="เมนูหลัก" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-pure-white border-t border-warm-border px-2 py-2 z-20">
+      <ul class="grid grid-cols-4 gap-1">
+        <li>
+          <a href="../family-care-home/FamilyCareHome.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant rounded-DEFAULT hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">หน้าหลัก</span>
+          </a>
+        </li>
+        <li>
+          <a href="../meds-schedule/MedsSchedule.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant rounded-DEFAULT hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">สุขภาพ</span>
+          </a>
+        </li>
+        <li>
+          <a href="../family-profiles/FamilyProfiles.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-primary rounded-DEFAULT">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">diversity_1</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">ครอบครัว</span>
+          </a>
+        </li>
+        <li>
+          <a href="../care-appointments/CareAppointments.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant rounded-DEFAULT hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">medical_services</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">ดูแล</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const STORE_KEY = 'oonjai_family_store_v2';
+      const saveBtn = document.getElementById('save-member-btn');
+      const nameInput = document.getElementById('member-name');
+      const relationInput = document.getElementById('member-relation');
+      const ageInput = document.getElementById('member-age');
+      const roleInput = document.getElementById('member-role');
+      const phoneInput = document.getElementById('member-phone');
+      const bloodInput = document.getElementById('member-blood');
+      const allergyInput = document.getElementById('member-allergy');
+      const addError = document.getElementById('add-error');
+      const addErrorText = document.getElementById('add-error-text');
+      const addLoading = document.getElementById('add-loading');
+      const addSuccess = document.getElementById('add-success');
+      const addSuccessText = document.getElementById('add-success-text');
+      const backToFamilyBtn = document.getElementById('back-to-family-btn');
+
+      const seedMembers = [
+        {
+          memberId: 'a1b2c3d4-1111-4111-8111-111111111111',
+          name: 'คุณยายสมศรี วัฒนากูล',
+          age: 76,
+          phone: '0898765432',
+          relation: 'คุณยาย (มารดาของคุณพิมพ์)',
+          roleKey: 'senior',
+          roleLabel: 'ผู้สูงอายุ (Senior Care)',
+          caregiverPrimary: 'คุณพิมพ์ (ลูกสาว)',
+          caregiverBackup: 'คุณต้น (บุตรเขย)',
+          hospital: 'รพ.สมิติเวช สุขุมวิท',
+          blood: 'O Rh+',
+          allergy: 'Penicillin',
+          conditions: 'ความดันโลหิตสูง, เบาหวานชนิดที่ 2',
+          lastUpdated: '29 ธ.ค. 2569 · 07:10 น.',
+          icon: 'elderly_woman',
+          iconBg: 'bg-primary-95 text-primary',
+          badgeClass: 'bg-primary-95 text-on-primary-container'
+        },
+        {
+          memberId: 'b2c3d4e5-2222-4222-8222-222222222222',
+          name: 'คุณพิมพ์ วัฒนากูล',
+          age: 42,
+          phone: '0819991111',
+          relation: 'ลูกสาว',
+          roleKey: 'caregiver',
+          roleLabel: 'ผู้ดูแลหลัก (Owner)',
+          caregiverPrimary: 'ดูแลตนเอง',
+          caregiverBackup: 'คุณต้น (คู่สมรส)',
+          hospital: 'รพ.สมิติเวช สุขุมวิท',
+          blood: 'A Rh+',
+          allergy: 'ไม่มี',
+          conditions: 'สุขภาพแข็งแรงดี',
+          lastUpdated: '28 ธ.ค. 2569 · 19:30 น.',
+          icon: 'person',
+          iconBg: 'bg-secondary-container text-on-secondary-container',
+          badgeClass: 'bg-secondary-container text-on-secondary-container'
+        },
+        {
+          memberId: 'c3d4e5f6-3333-4333-8333-333333333333',
+          name: 'คุณต้น วัฒนากูล',
+          age: 44,
+          phone: '0823456789',
+          relation: 'คู่สมรส',
+          roleKey: 'caregiver',
+          roleLabel: 'ผู้ดูแลสำรอง',
+          caregiverPrimary: 'ดูแลตนเอง',
+          caregiverBackup: 'คุณพิมพ์ (คู่สมรส)',
+          hospital: 'รพ.บำรุงราษฎร์',
+          blood: 'B Rh+',
+          allergy: 'ไม่มี',
+          conditions: 'ไขมันในเลือดเล็กน้อย',
+          lastUpdated: '27 ธ.ค. 2569 · 14:15 น.',
+          icon: 'man',
+          iconBg: 'bg-info-container text-on-info-container',
+          badgeClass: 'bg-info-container text-on-info-container'
+        },
+        {
+          memberId: 'd4e5f6a7-4444-4444-8444-444444444444',
+          name: 'น้องต้นกล้า วัฒนากูล',
+          age: 10,
+          phone: '',
+          relation: 'บุตรชาย',
+          roleKey: 'minor',
+          roleLabel: 'ผู้เยาว์',
+          caregiverPrimary: 'คุณพิมพ์ (มารดา)',
+          caregiverBackup: 'คุณต้น (บิดา)',
+          hospital: 'รพ.เด็กสมิติเวช',
+          blood: 'O Rh+',
+          allergy: 'ฝุ่นละออง / ภูมิแพ้อากาศ',
+          conditions: 'ภูมิแพ้จมูกอักเสบ',
+          lastUpdated: '25 ธ.ค. 2569 · 09:00 น.',
+          icon: 'child_care',
+          iconBg: 'bg-primary-95 text-primary',
+          badgeClass: 'bg-surface-container-low text-on-surface-variant'
+        },
+        {
+          memberId: 'e5f6a7b8-5555-4555-8555-555555555555',
+          name: 'น้ำฝน5546',
+          age: 28,
+          phone: '0865546123',
+          relation: 'น้า / อา / ผู้ช่วยดูแล',
+          roleKey: 'caregiver',
+          roleLabel: 'ผู้ดูแลร่วม',
+          caregiverPrimary: 'คุณพิมพ์ (ลูกสาว)',
+          caregiverBackup: 'คุณต้น (คู่สมรส)',
+          hospital: 'รพ.สมิติเวช สุขุมวิท',
+          blood: 'AB Rh+',
+          allergy: 'Sulfa',
+          conditions: 'สุขภาพแข็งแรงดี',
+          lastUpdated: '29 ธ.ค. 2569 · 07:35 น.',
+          icon: 'person',
+          iconBg: 'bg-info-container text-on-info-container',
+          badgeClass: 'bg-info-container text-on-info-container'
+        }
+      ];
+
+      function generateUUID() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+          return window.crypto.randomUUID();
+        }
+        return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
+          const r = (Math.random() * 16) | 0;
+          const v = c === 'x' ? r : (r & 0x3) | 0x8;
+          return v.toString(16);
+        });
+      }
+
+      const WIN_PREFIX = 'OONJAI_STORE:';
+
+      function readStore() {
+        const sources = [
+          () => localStorage.getItem(STORE_KEY),
+          () => sessionStorage.getItem(STORE_KEY),
+          () => (typeof window.name === 'string' && window.name.indexOf(WIN_PREFIX) === 0 ? window.name.slice(WIN_PREFIX.length) : null)
+        ];
+        for (let i = 0; i < sources.length; i++) {
+          try {
+            const raw = sources[i]();
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              if (parsed && Array.isArray(parsed.members)) return parsed;
+            }
+          } catch (e) {}
+        }
+        return { members: seedMembers.slice(), selectedMemberId: seedMembers[0].memberId };
+      }
+
+      function writeStore(store) {
+        const serialized = JSON.stringify(store);
+        try { localStorage.setItem(STORE_KEY, serialized); } catch (e) {}
+        try { sessionStorage.setItem(STORE_KEY, serialized); } catch (e) {}
+        try { window.name = WIN_PREFIX + serialized; } catch (e) {}
+        try {
+          if (typeof BroadcastChannel !== 'undefined') {
+            const bc = new BroadcastChannel('oonjai_family_sync');
+            bc.postMessage(store);
+            bc.close();
+          }
+        } catch (e) {}
+      }
+
+      let isSubmitting = false;
+
+      saveBtn.addEventListener('click', () => {
+        if (isSubmitting) return;
+        const name = nameInput.value.trim();
+        const age = parseInt(ageInput.value, 10);
+        const phoneDigits = phoneInput.value.replace(/\D/g, '');
+
+        addError.hidden = true;
+        addSuccess.hidden = true;
+
+        if (!name) {
+          addErrorText.textContent = 'กรุณากรอกชื่อ-นามสกุลของสมาชิก';
+          addError.hidden = false;
+          return;
+        }
+        if (isNaN(age) || age < 1 || age > 120) {
+          addErrorText.textContent = 'กรุณาระบุอายุระหว่าง 1 ถึง 120 ปี';
+          addError.hidden = false;
+          return;
+        }
+        if (phoneDigits && !/^0\d{8,9}$/.test(phoneDigits)) {
+          addErrorText.textContent = 'กรุณากรอกเบอร์โทรศัพท์ไทย 9-10 หลัก (ขึ้นต้นด้วย 0)';
+          addError.hidden = false;
+          return;
+        }
+
+        const store = readStore();
+        if (phoneDigits) {
+          const duplicatePhone = store.members.some((m) => m.phone && m.phone.replace(/\D/g, '') === phoneDigits);
+          if (duplicatePhone) {
+            addErrorText.textContent = 'เบอร์โทรศัพท์นี้มีอยู่ในวงครอบครัวแล้ว กรุณาตรวจสอบอีกครั้ง';
+            addError.hidden = false;
+            return;
+          }
+        }
+
+        const roleKey = roleInput.value;
+        const roleMap = {
+          senior: { label: 'ผู้สูงอายุ (Senior Care)', icon: 'elderly_woman', iconBg: 'bg-primary-95 text-primary', badge: 'bg-primary-95 text-on-primary-container' },
+          caregiver: { label: 'ผู้ดูแลร่วม', icon: 'person', iconBg: 'bg-info-container text-on-info-container', badge: 'bg-info-container text-on-info-container' },
+          minor: { label: 'ผู้เยาว์', icon: 'child_care', iconBg: 'bg-primary-95 text-primary', badge: 'bg-surface-container-low text-on-surface-variant' }
+        };
+        const meta = roleMap[roleKey] || roleMap.caregiver;
+
+        const now = new Date();
+        const timeStr = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        const allergyVal = allergyInput.value.trim() || 'ไม่มี';
+
+        const newMember = {
+          memberId: generateUUID(),
+          name: name,
+          age: age,
+          phone: phoneDigits,
+          relation: relationInput.value,
+          roleKey: roleKey,
+          roleLabel: meta.label,
+          caregiverPrimary: 'คุณพิมพ์ (ลูกสาว)',
+          caregiverBackup: 'คุณต้น (คู่สมรส)',
+          hospital: 'รพ.สมิติเวช สุขุมวิท',
+          blood: bloodInput.value,
+          allergy: allergyVal,
+          conditions: 'บันทึกข้อมูลเบื้องต้นแล้ว',
+          lastUpdated: '29 ธ.ค. 2569 · ' + timeStr + ' น.',
+          icon: meta.icon,
+          iconBg: meta.iconBg,
+          badgeClass: meta.badge
+        };
+
+        isSubmitting = true;
+        saveBtn.disabled = true;
+        addLoading.hidden = false;
+
+        try {
+          store.members.push(newMember);
+          store.selectedMemberId = newMember.memberId;
+          writeStore(store);
+          backToFamilyBtn.href = '../family-members/FamilyMemberList.html?added=' + encodeURIComponent(newMember.memberId) + '&newMember=' + encodeURIComponent(JSON.stringify(newMember));
+          addSuccessText.textContent = 'เพิ่มสมาชิก "' + newMember.name + '" เรียบร้อยแล้ว!';
+          addLoading.hidden = true;
+          addSuccess.hidden = false;
+        } finally {
+          isSubmitting = false;
+          saveBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+
+
+</body></html>

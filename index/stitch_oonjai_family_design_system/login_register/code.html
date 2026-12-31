@@ -1,0 +1,300 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>เข้าสู่ระบบ / สมัครสมาชิก — อุ่นใจ แฟมิลี่ (OonJai Family)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FAF8F5',
+        'pure-white': '#FFFFFF',
+        'warm-border': '#EDE8E0',
+        'forest-sage': '#1F5E4B',
+        'terracotta-coral': '#E06A4B',
+        'sos-crimson': '#D9383A',
+        'primary': '#1F5E4B',
+        'primary-pressed': '#174A3B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B0F0D7',
+        'on-primary-container': '#002117',
+        'secondary': '#E06A4B',
+        'on-secondary': '#1B1C1A',
+        'secondary-container': '#FFEDE9',
+        'on-secondary-container': '#3C0800',
+        'surface': '#FAF8F5',
+        'on-surface': '#242A27',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F0ED',
+        'surface-container': '#EDE8E0',
+        'on-surface-variant': '#474745',
+        'outline': '#777775',
+        'outline-variant': '#EDE8E0',
+        'success': '#2F7A5B',
+        'on-success': '#FFFFFF',
+        'warning': '#B87928',
+        'on-warning': '#1B1C1A',
+        'warning-container': '#FEF3E2',
+        'on-warning-container': '#4A2E05',
+        'info': '#467A91',
+        'on-info': '#FFFFFF',
+        'info-container': '#E6F1F5',
+        'on-info-container': '#163340',
+        'disabled': '#B9BDB9',
+        'on-disabled': '#242A27',
+        'error': '#D9383A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410004',
+        'primary-10': '#002117',
+        'primary-30': '#0C503E',
+        'primary-90': '#B0F0D7',
+        'primary-95': '#BEFEE5',
+        'secondary-10': '#3C0800',
+        'secondary-90': '#FFDBD2',
+        'secondary-95': '#FFEDE9',
+        'neutral-10': '#242A27',
+        'neutral-30': '#474745',
+        'neutral-50': '#777775',
+        'neutral-90': '#E4E2DF',
+        'neutral-95': '#F2F0ED',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+        'card-padding': '20px',
+        'tap-target': '56px',
+      },
+      fontFamily: {
+        'display': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[480px] mx-auto bg-surface flex flex-col justify-between px-page-margin py-8 gap-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Brand Hero -->
+    <header class="flex flex-col items-center text-center gap-3 pt-4">
+      <div class="w-16 h-16 rounded-lg bg-primary text-on-primary inline-flex items-center justify-center shadow-[0_8px_20px_-4px_rgba(31,94,75,0.28)]">
+        <span class="material-symbols-outlined text-[34px]" aria-hidden="true">health_and_safety</span>
+      </div>
+      <div class="flex flex-col gap-1">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary">อุ่นใจ แฟมิลี่ · OonJai Family</span>
+        <h1 data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">ดูแลคนที่รักให้อุ่นใจ</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">
+          แอปดูแลสุขภาพสำหรับทุกคนในครอบครัว ตั้งแต่อายุ 10 ถึง 80 ปี
+        </p>
+      </div>
+    </header>
+
+    <!-- Auth Card -->
+    <main class="w-full bg-pure-white border border-warm-border rounded-lg p-card-padding shadow-[0_8px_24px_-4px_rgba(27,28,26,0.06),0_2px_6px_-1px_rgba(27,28,26,0.03)] flex flex-col gap-5">
+
+      <!-- Mode Switch: Login / Register -->
+      <div class="grid grid-cols-2 gap-2 bg-surface-container-low p-1.5 rounded-md" role="tablist" aria-label="เลือกวิธีเข้าใช้งาน">
+        <button id="tab-login" type="button" role="tab" aria-selected="true" class="min-h-[48px] rounded-DEFAULT bg-pure-white text-primary font-label text-label-lg shadow-sm">
+          เข้าสู่ระบบ
+        </button>
+        <button id="tab-register" type="button" role="tab" aria-selected="false" class="min-h-[48px] rounded-DEFAULT text-on-surface-variant font-label text-label-lg">
+          สมัครสมาชิก
+        </button>
+      </div>
+
+      <!-- Phone Number Input -->
+      <div class="flex flex-col gap-1.5">
+        <label for="auth-phone" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+          เบอร์โทรศัพท์มือถือ
+        </label>
+        <div class="flex items-center gap-2">
+          <span class="min-h-[52px] px-3.5 rounded-DEFAULT bg-surface-container-low border border-warm-border inline-flex items-center font-mono text-mono-md text-on-surface shrink-0">
+            +66
+          </span>
+          <input id="auth-phone" type="tel" value="081-234-5678" placeholder="08X-XXX-XXXX" class="w-full min-h-[52px] px-4 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-mono text-mono-md focus:border-primary focus:ring-primary">
+        </div>
+        <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+          ระบบจะส่งรหัส OTP 6 หลักทาง SMS เพื่อยืนยันตัวตน
+        </p>
+      </div>
+
+      <!-- Register-Only Name & PDPA Consent -->
+      <div id="register-fields" hidden class="flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="auth-name" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">
+            ชื่อ-นามสกุล
+          </label>
+          <input id="auth-name" type="text" placeholder="เช่น พิมพ์ วัฒนากูล" class="w-full min-h-[52px] px-4 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+        </div>
+
+        <label class="min-h-[48px] flex items-start gap-3 cursor-pointer">
+          <input id="pdpa-check" type="checkbox" checked class="mt-1 w-5 h-5 rounded text-primary focus:ring-primary">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant text-pretty">
+            ยอมรับเงื่อนไขการใช้งานและนโยบายคุ้มครองข้อมูลส่วนบุคคล (PDPA) ของอุ่นใจ แฟมิลี่
+          </span>
+        </label>
+      </div>
+
+      <!-- Error State -->
+      <div id="auth-error" hidden role="alert" class="bg-error-container text-on-error-container rounded-DEFAULT p-3 flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+        <span id="auth-error-text" data-design-text-token="label-md" class="font-label text-label-md">กรุณากรอกเบอร์โทรศัพท์ 10 หลักให้ถูกต้อง</span>
+      </div>
+
+      <!-- Loading / Success State -->
+      <div id="auth-loading" hidden role="status" class="bg-info-container text-on-info-container rounded-DEFAULT p-3 flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">hourglass_top</span>
+        <span data-design-text-token="label-md" class="font-label text-label-md">กำลังส่งรหัส OTP ไปยังเบอร์ของคุณ...</span>
+      </div>
+
+      <!-- Primary CTA -->
+      <button id="send-otp-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-tap-target px-6 bg-primary text-on-primary rounded-md inline-flex items-center justify-center gap-2 transition-colors duration-state-change hover:bg-primary-pressed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">sms</span>
+        <span id="send-otp-label" data-design-text-token="label-lg" class="font-label text-label-lg">ขอรหัส OTP</span>
+      </button>
+
+      <!-- Quick Demo Link to OTP & Home -->
+      <div class="flex items-center justify-between gap-2 pt-1 border-t border-warm-border">
+        <a href="../auth-otp/AuthOtp.html" class="min-h-[48px] inline-flex items-center font-label text-label-md text-primary underline">
+          ไปหน้ากรอก OTP
+        </a>
+        <a href="../family-care-home/FamilyCareHome.html" class="min-h-[48px] inline-flex items-center font-label text-label-md text-on-surface-variant underline">
+          เข้าหน้าหลัก (บัญชีที่เข้าไว้แล้ว)
+        </a>
+      </div>
+
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="text-center pb-2">
+      <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant text-balance">
+        ข้อมูลสุขภาพของครอบครัวได้รับการเข้ารหัสและปกป้องตามมาตรฐาน PDPA
+      </p>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const registerFields = document.getElementById('register-fields');
+      const sendOtpBtn = document.getElementById('send-otp-btn');
+      const sendOtpLabel = document.getElementById('send-otp-label');
+      const phoneInput = document.getElementById('auth-phone');
+      const pdpaCheck = document.getElementById('pdpa-check');
+      const authError = document.getElementById('auth-error');
+      const authErrorText = document.getElementById('auth-error-text');
+      const authLoading = document.getElementById('auth-loading');
+
+      let mode = 'login';
+
+      function setMode(next) {
+        mode = next;
+        const isReg = mode === 'register';
+        registerFields.hidden = !isReg;
+        tabLogin.setAttribute('aria-selected', String(!isReg));
+        tabRegister.setAttribute('aria-selected', String(isReg));
+        tabLogin.className = !isReg
+          ? 'min-h-[48px] rounded-DEFAULT bg-pure-white text-primary font-label text-label-lg shadow-sm'
+          : 'min-h-[48px] rounded-DEFAULT text-on-surface-variant font-label text-label-lg';
+        tabRegister.className = isReg
+          ? 'min-h-[48px] rounded-DEFAULT bg-pure-white text-primary font-label text-label-lg shadow-sm'
+          : 'min-h-[48px] rounded-DEFAULT text-on-surface-variant font-label text-label-lg';
+        sendOtpLabel.textContent = isReg ? 'สมัครสมาชิกและรับ OTP' : 'ขอรหัส OTP';
+        authError.hidden = true;
+      }
+
+      tabLogin.addEventListener('click', () => setMode('login'));
+      tabRegister.addEventListener('click', () => setMode('register'));
+
+      sendOtpBtn.addEventListener('click', () => {
+        const digits = phoneInput.value.replace(/\D/g, '');
+        authError.hidden = true;
+        if (digits.length < 9) {
+          authErrorText.textContent = 'กรุณากรอกเบอร์โทรศัพท์ 10 หลักให้ถูกต้อง';
+          authError.hidden = false;
+          return;
+        }
+        if (mode === 'register' && !pdpaCheck.checked) {
+          authErrorText.textContent = 'กรุณากดยอมรับนโยบาย PDPA ก่อนสมัครสมาชิก';
+          authError.hidden = false;
+          return;
+        }
+        authLoading.hidden = false;
+      });
+    })();
+  </script>
+
+
+</body></html>

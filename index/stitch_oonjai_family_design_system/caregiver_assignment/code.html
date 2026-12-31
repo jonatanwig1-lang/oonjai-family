@@ -1,0 +1,834 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>มอบหมายผู้ดูแล — อุ่นใจ แฟมิลี่ (OonJai Family)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FAF8F5',
+        'pure-white': '#FFFFFF',
+        'warm-border': '#EDE8E0',
+        'forest-sage': '#1F5E4B',
+        'terracotta-coral': '#E06A4B',
+        'sos-crimson': '#D9383A',
+        'primary': '#1F5E4B',
+        'primary-pressed': '#174A3B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B0F0D7',
+        'on-primary-container': '#002117',
+        'secondary': '#E06A4B',
+        'on-secondary': '#1B1C1A',
+        'secondary-container': '#FFEDE9',
+        'on-secondary-container': '#3C0800',
+        'surface': '#FAF8F5',
+        'on-surface': '#242A27',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F0ED',
+        'surface-container': '#EDE8E0',
+        'on-surface-variant': '#474745',
+        'outline': '#777775',
+        'outline-variant': '#EDE8E0',
+        'success': '#2F7A5B',
+        'on-success': '#FFFFFF',
+        'warning': '#B87928',
+        'on-warning': '#1B1C1A',
+        'warning-container': '#FEF3E2',
+        'on-warning-container': '#4A2E05',
+        'info': '#467A91',
+        'on-info': '#FFFFFF',
+        'info-container': '#E6F1F5',
+        'on-info-container': '#163340',
+        'disabled': '#B9BDB9',
+        'on-disabled': '#242A27',
+        'error': '#D9383A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410004',
+        'primary-10': '#002117',
+        'primary-30': '#0C503E',
+        'primary-90': '#B0F0D7',
+        'primary-95': '#BEFEE5',
+        'secondary-10': '#3C0800',
+        'secondary-90': '#FFDBD2',
+        'secondary-95': '#FFEDE9',
+        'neutral-10': '#242A27',
+        'neutral-30': '#474745',
+        'neutral-50': '#777775',
+        'neutral-90': '#E4E2DF',
+        'neutral-95': '#F2F0ED',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+        'card-padding': '20px',
+        'tap-target': '56px',
+      },
+      fontFamily: {
+        'display': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[480px] mx-auto bg-surface flex flex-col justify-between pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-6 pb-4 flex items-center gap-3">
+      <a href="../family-members/FamilyMemberList.html" aria-label="กลับหน้ารายชื่อสมาชิก" class="w-12 h-12 bg-pure-white text-on-surface border border-warm-border rounded-full inline-flex items-center justify-center shrink-0 hover:bg-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_back</span>
+      </a>
+      <div>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-primary">การประสานงานผู้ดูแล · Caregiver</span>
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">มอบหมายผู้ดูแล</h1>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-page-margin flex flex-col gap-5 flex-1">
+
+      <!-- Care Recipient & Caregiver Selectors -->
+      <article class="w-full bg-pure-white border border-warm-border rounded-lg p-card-padding shadow-[0_8px_24px_-4px_rgba(27,28,26,0.06),0_2px_6px_-1px_rgba(27,28,26,0.03)] flex flex-col gap-4">
+        <div class="flex flex-col gap-1.5">
+          <label for="care-recipient" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">สมาชิกที่ต้องการผู้ดูแล</label>
+          <select id="care-recipient" class="w-full min-h-[48px] px-3 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            <option value="grandma">คุณยายสมศรี วัฒนากูล (76 ปี)</option>
+            <option value="tonkla">น้องต้นกล้า (10 ปี)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="primary-caregiver" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">ผู้ดูแลหลัก (Primary Caregiver)</label>
+          <select id="primary-caregiver" class="w-full min-h-[48px] px-3 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            <option value="pim" selected>คุณพิมพ์ วัฒนากูล (ลูกสาว)</option>
+            <option value="ton">คุณต้น วัฒนากูล (บุตรเขย)</option>
+            <option value="lek">คุณน้าเล็ก (รอตอบรับคำเชิญ)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label for="backup-caregiver" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">ผู้ดูแลสำรอง (Backup Caregiver)</label>
+          <select id="backup-caregiver" class="w-full min-h-[48px] px-3 rounded-DEFAULT border border-warm-border bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-primary">
+            <option value="ton" selected>คุณต้น วัฒนากูล (บุตรเขย)</option>
+            <option value="pim">คุณพิมพ์ วัฒนากูล (ลูกสาว)</option>
+            <option value="none">ไม่มีผู้ดูแลสำรอง</option>
+          </select>
+        </div>
+
+        <!-- Assigned Caregiver & Permission Status Summary -->
+        <div class="bg-surface-container-low rounded-DEFAULT p-3 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">สถานะสิทธิ์ของผู้ดูแลที่เลือก</span>
+            <span id="assign-perm-badge" class="px-2.5 py-0.5 rounded-full bg-primary-95 text-on-primary-container font-label text-label-sm">สิทธิ์ครบถ้วน (PDPA)</span>
+          </div>
+          <p id="assign-summary" data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
+            ผู้ดูแลหลัก: คุณพิมพ์ · ผู้ดูแลสำรอง: คุณต้น
+          </p>
+        </div>
+
+        <!-- Assigned Responsibilities -->
+        <div class="flex flex-col gap-2 pt-1">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">หน้าที่ที่มอบหมาย</span>
+          <label class="min-h-[48px] px-3 py-2 rounded-DEFAULT bg-surface-container-low flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">แจ้งเตือนและยืนยันการทานยาประจำวัน</span>
+          </label>
+          <label class="min-h-[48px] px-3 py-2 rounded-DEFAULT bg-surface-container-low flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">พาไปพบแพทย์ตามนัดหมาย</span>
+          </label>
+          <label class="min-h-[48px] px-3 py-2 rounded-DEFAULT bg-surface-container-low flex items-center gap-3 cursor-pointer">
+            <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-primary">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">รับสายฉุกเฉิน SOS เป็นอันดับแรก</span>
+          </label>
+        </div>
+
+        <!-- Conflict / Validation Error State -->
+        <div id="assign-error" hidden role="alert" class="bg-error-container text-on-error-container rounded-DEFAULT p-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+          <span id="assign-error-text" data-design-text-token="label-md" class="font-label text-label-md">ผู้ดูแลหลักและผู้ดูแลสำรองต้องไม่เป็นบุคคลเดียวกัน</span>
+        </div>
+
+        <!-- Loading State -->
+        <div id="assign-loading" hidden role="status" class="bg-info-container text-on-info-container rounded-DEFAULT p-3 flex items-center gap-2">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">hourglass_top</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">กำลังอัปเดตผู้ดูแล...</span>
+        </div>
+
+        <!-- Success State -->
+        <div id="assign-success" hidden role="status" class="bg-primary-95 text-on-primary-container rounded-DEFAULT p-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">บันทึกการมอบหมายผู้ดูแลเรียบร้อยแล้ว</span>
+          </div>
+          <a href="../member-profile/MemberProfileDetail.html" class="min-h-[48px] px-3 bg-primary text-on-primary rounded-md inline-flex items-center font-label text-label-sm shrink-0">
+            ดูโปรไฟล์
+          </a>
+        </div>
+
+        <button id="save-assign-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-tap-target px-6 bg-primary text-on-primary rounded-md inline-flex items-center justify-center gap-2 hover:bg-primary-pressed">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">volunteer_activism</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">บันทึกผู้ดูแล</span>
+        </button>
+      </article>
+
+    </main>
+
+    <!-- Bottom Navigation Shell -->
+    <nav aria-label="เมนูหลัก" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-pure-white border-t border-warm-border px-2 py-2 z-20">
+      <ul class="grid grid-cols-4 gap-1">
+        <li>
+          <a href="../family-care-home/FamilyCareHome.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant rounded-DEFAULT hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">home</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">หน้าหลัก</span>
+          </a>
+        </li>
+        <li>
+          <a href="../meds-schedule/MedsSchedule.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant rounded-DEFAULT hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">favorite</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">สุขภาพ</span>
+          </a>
+        </li>
+        <li>
+          <a href="../family-profiles/FamilyProfiles.html" aria-current="page" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-primary rounded-DEFAULT">
+            <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">diversity_1</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">ครอบครัว</span>
+          </a>
+        </li>
+        <li>
+          <a href="../care-appointments/CareAppointments.html" class="min-h-[48px] flex flex-col items-center justify-center gap-1 text-on-surface-variant rounded-DEFAULT hover:text-primary">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">medical_services</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">ดูแล</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>/**
+ * OonJai Family — Centralized Prototype Data Layer (Supabase-Ready Schema)
+ * Tables: family_members, health_records, medications, medication_logs, appointments, family_permissions
+ * Uses localStorage for frontend prototype persistence.
+ */
+(function (global) {
+  'use strict';
+
+  var DB_KEY = 'oonjai_prototype_db_v1';
+  var FAMILY_STORE_KEY = 'oonjai_family_store_v2';
+  var PERM_KEY = 'oonjai_permissions_v1';
+  var SELECTED_MEMBER_KEY = 'oonjai_selected_member';
+  var ACTIVE_ROLE_KEY = 'oonjai_active_role';
+  var CAREGIVER_MAP_KEY = 'oonjai_caregiver_map_v1';
+
+  var KEY_TO_UUID = {
+    somsri: 'a1b2c3d4-1111-4111-8111-111111111111',
+    pim: 'b2c3d4e5-2222-4222-8222-222222222222',
+    ton: 'c3d4e5f6-3333-4333-8333-333333333333',
+    tonkla: 'd4e5f6a7-4444-4444-8444-444444444444'
+  };
+  var UUID_TO_KEY = {
+    'a1b2c3d4-1111-4111-8111-111111111111': 'somsri',
+    'b2c3d4e5-2222-4222-8222-222222222222': 'pim',
+    'c3d4e5f6-3333-4333-8333-333333333333': 'ton',
+    'd4e5f6a7-4444-4444-8444-444444444444': 'tonkla'
+  };
+
+  var ROLES = {
+    owner: { id: 'owner', label: 'Family Owner (เจ้าของครอบครัว)', canEdit: true, canManagePerms: true },
+    admin: { id: 'admin', label: 'Administrator (ผู้ดูแลระบบ)', canEdit: true, canManagePerms: true },
+    caregiver: { id: 'caregiver', label: 'Caregiver (ผู้ดูแลหลัก)', canEdit: true, canManagePerms: false },
+    member: { id: 'member', label: 'Family Member (สมาชิก)', canEdit: true, canManagePerms: false },
+    viewer: { id: 'viewer', label: 'Viewer (ดูข้อมูลอย่างเดียว)', canEdit: false, canManagePerms: false }
+  };
+
+  function safeGet(key) {
+    try { return global.localStorage.getItem(key); } catch (_) { return null; }
+  }
+  function safeSet(key, val) {
+    try { global.localStorage.setItem(key, val); } catch (_) {}
+  }
+  function genId(prefix) {
+    return (prefix || 'id') + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  }
+
+  function readFamilyStoreMembers() {
+    var raw = safeGet(FAMILY_STORE_KEY);
+    if (!raw) return null;
+    try {
+      var parsedStore = JSON.parse(raw);
+      if (Array.isArray(parsedStore)) return parsedStore;
+      if (parsedStore && Array.isArray(parsedStore.members)) return parsedStore.members;
+    } catch (_) {}
+    return null;
+  }
+
+  function normalizeMemberKey(id) {
+    if (!id) return 'somsri';
+    if (KEY_TO_UUID[id]) return id;
+    if (UUID_TO_KEY[id]) return UUID_TO_KEY[id];
+    var arr = readFamilyStoreMembers();
+    if (Array.isArray(arr)) {
+      var found = arr.find(function (m) { return m && m.memberId === id; });
+      if (found) return found.memberId;
+    }
+    return 'somsri';
+  }
+
+  function seedNotifications() {
+    return [
+      { id: 'nt_1', category: 'important', badge: 'สำคัญ', time: '08:50 น.', title: 'ใกล้ถึงเวลาทานยาเช้าของ คุณยายสมศรี', body: 'Amlodipine 5 mg · เวลา 09:00 น. (ผู้รับผิดชอบ: คุณพิมพ์)', link: '../meds-schedule/MedsSchedule.html', linkLabel: 'ดูตารางยา', read: false },
+      { id: 'nt_2', category: 'normal', badge: 'ทั่วไป', time: 'เมื่อวาน 18:20 น.', title: 'อัปเดตเอกสารผลตรวจเลือดล่าสุด', body: 'คุณพิมพ์ เพิ่มผลตรวจเลือด รพ.สมิติเวช ลงในคลังเอกสารแล้ว', link: '../meds-schedule/MedsSchedule.html?panel=records', linkLabel: 'เปิดคลังเอกสาร', read: false },
+      { id: 'nt_3', category: 'normal', badge: 'นัดหมาย', time: 'เมื่อวาน 14:00 น.', title: 'นัดตรวจอายุรกรรมในอีก 17 วัน', body: '15 ม.ค. 2570 เวลา 10:00 น. · อย่าลืมตรวจสอบรายการเตรียมตัว', link: '../care-appointments/CareAppointments.html', linkLabel: 'ดูรายละเอียดนัดหมาย', read: false },
+      { id: 'nt_4', category: 'sos', badge: 'ฉุกเฉิน', time: '24 ธ.ค. 2569', title: 'บันทึกการทดสอบระบบ SOS สำเร็จ', body: 'คุณยายสมศรีและคุณพิมพ์ทดสอบการส่งพิกัดฉุกเฉินเรียบร้อย', link: '../sos-active/SosActive.html', linkLabel: 'เปิดหน้าซ้อม SOS', read: true }
+    ];
+  }
+
+  function seedDB() {
+    return {
+      version: 1,
+      health_records: [
+        { id: 'hr_s1', member_id: 'somsri', type: 'bp', type_label: 'ความดันโลหิต', value: '118/76 mmHg', systolic: 118, diastolic: 76, pulse: 72, unit: 'mmHg', recorded_date: '2026-12-30', recorded_time: '08:15', source: 'บันทึกด้วยตนเอง', is_clinical: false, note: 'วัดก่อนอาหารเช้า' },
+        { id: 'hr_s2', member_id: 'somsri', type: 'hr', type_label: 'ชีพจร', value: '72 bpm', numeric_value: 72, unit: 'bpm', recorded_date: '2026-12-30', recorded_time: '08:15', source: 'บันทึกด้วยตนเอง', is_clinical: false, note: 'ชีพจรปกติ' },
+        { id: 'hr_s3', member_id: 'somsri', type: 'weight', type_label: 'น้ำหนักตัว', value: '56.4 kg', numeric_value: 56.4, unit: 'kg', recorded_date: '2026-12-30', recorded_time: '07:45', source: 'บันทึกด้วยตนเอง', is_clinical: false, note: '' },
+        { id: 'hr_s4', member_id: 'somsri', type: 'sugar', type_label: 'ระดับน้ำตาลปลายนิ้ว', value: '108 mg/dL', numeric_value: 108, unit: 'mg/dL', recorded_date: '2026-12-15', recorded_time: '09:30', source: 'ยืนยันจากคลินิก · รพ.สมิติเวช', is_clinical: true, note: 'ตรวจติดตามประจำเดือน' },
+        { id: 'hr_p1', member_id: 'pim', type: 'bp', type_label: 'ความดันโลหิต', value: '112/72 mmHg', systolic: 112, diastolic: 72, pulse: 68, unit: 'mmHg', recorded_date: '2026-12-29', recorded_time: '07:20', source: 'ยืนยันจากคลินิก', is_clinical: true, note: '' },
+        { id: 'hr_p2', member_id: 'pim', type: 'hr', type_label: 'ชีพจร', value: '68 bpm', numeric_value: 68, unit: 'bpm', recorded_date: '2026-12-29', recorded_time: '07:20', source: 'บันทึกด้วยตนเอง', is_clinical: false, note: '' },
+        { id: 'hr_p3', member_id: 'pim', type: 'weight', type_label: 'น้ำหนักตัว', value: '54.2 kg', numeric_value: 54.2, unit: 'kg', recorded_date: '2026-12-29', recorded_time: '07:10', source: 'บันทึกด้วยตนเอง', is_clinical: false, note: '' },
+        { id: 'hr_t1', member_id: 'ton', type: 'bp', type_label: 'ความดันโลหิต', value: '124/80 mmHg', systolic: 124, diastolic: 80, pulse: 75, unit: 'mmHg', recorded_date: '2026-12-28', recorded_time: '07:00', source: 'บันทึกด้วยตนเอง', is_clinical: false, note: 'หลังออกกำลังกาย' },
+        { id: 'hr_t2', member_id: 'ton', type: 'hr', type_label: 'ชีพจร', value: '75 bpm', numeric_value: 75, unit: 'bpm', recorded_date: '2026-12-28', recorded_time: '07:00', source: 'บันทึกด้วยตนเอง', is_clinical: false, note: '' },
+        { id: 'hr_t3', member_id: 'ton', type: 'weight', type_label: 'น้ำหนักตัว', value: '72.8 kg', numeric_value: 72.8, unit: 'kg', recorded_date: '2026-12-28', recorded_time: '06:50', source: 'บันทึกด้วยตนเอง', is_clinical: false, note: '' },
+        { id: 'hr_k1', member_id: 'tonkla', type: 'bp', type_label: 'ความดันโลหิต', value: '104/66 mmHg', systolic: 104, diastolic: 66, pulse: 84, unit: 'mmHg', recorded_date: '2026-12-26', recorded_time: '16:00', source: 'ยืนยันจากคลินิก · คลินิกเด็ก', is_clinical: true, note: '' },
+        { id: 'hr_k2', member_id: 'tonkla', type: 'hr', type_label: 'ชีพจร', value: '84 bpm', numeric_value: 84, unit: 'bpm', recorded_date: '2026-12-26', recorded_time: '16:00', source: 'ยืนยันจากคลินิก · คลินิกเด็ก', is_clinical: true, note: '' },
+        { id: 'hr_k3', member_id: 'tonkla', type: 'weight', type_label: 'น้ำหนักตัว', value: '33.5 kg', numeric_value: 33.5, unit: 'kg', recorded_date: '2026-12-26', recorded_time: '16:00', source: 'ยืนยันจากคลินิก · คลินิกเด็ก', is_clinical: true, note: 'ตรวจพัฒนาการประจำปี' }
+      ],
+      medications: [
+        { id: 'med_s1', member_id: 'somsri', name: 'Amlodipine', dose: '5 mg (1 เม็ด)', form: 'ยาเม็ด', schedule_time: '08:00', meal_timing: 'หลังอาหารเช้า', start_date: '2026-01-01', end_date: '2026-12-31', instructions: 'รับประทานหลังอาหารเช้าพร้อมน้ำเปล่า 1 แก้ว', notes: 'ยาลดความดันโลหิต', stock_qty: 12, refill_threshold: 7, status: 'ทานแล้ว' },
+        { id: 'med_s2', member_id: 'somsri', name: 'Metformin', dose: '500 mg (1 เม็ด)', form: 'ยาเม็ด', schedule_time: '18:30', meal_timing: 'หลังอาหารเย็น', start_date: '2026-01-01', end_date: '2026-12-31', instructions: 'รับประทานหลังอาหารเย็นทันที', notes: 'ยาควบคุมระดับน้ำตาล', stock_qty: 4, refill_threshold: 7, status: 'รอทาน' },
+        { id: 'med_p1', member_id: 'pim', name: 'Vitamin D3', dose: '1000 IU (1 แคปซูล)', form: 'แคปซูล', schedule_time: '08:30', meal_timing: 'พร้อมอาหารเช้า', start_date: '2026-10-01', end_date: '2027-03-31', instructions: 'รับประทานพร้อมอาหารเช้า', notes: 'วิตามินบำรุงกระดูก', stock_qty: 24, refill_threshold: 7, status: 'ทานแล้ว' },
+        { id: 'med_t1', member_id: 'ton', name: 'Atorvastatin', dose: '20 mg (1 เม็ด)', form: 'ยาเม็ด', schedule_time: '21:00', meal_timing: 'ก่อนนอน', start_date: '2026-06-01', end_date: '2027-06-01', instructions: 'รับประทานก่อนเข้านอนวันละ 1 ครั้ง', notes: 'ยาลดไขมันในเลือด', stock_qty: 5, refill_threshold: 7, status: 'รอทาน' },
+        { id: 'med_k1', member_id: 'tonkla', name: 'Fish Oil Chewable', dose: '1 เม็ดเคี้ยว', form: 'ยาเม็ด', schedule_time: '18:00', meal_timing: 'หลังอาหารเย็น', start_date: '2026-09-01', end_date: '2027-02-28', instructions: 'เคี้ยวก่อนกลืนหลังอาหารเย็น', notes: 'วิตามินเสริม', stock_qty: 18, refill_threshold: 7, status: 'รอทาน' }
+      ],
+      medication_logs: [
+        { id: 'ml_1', member_id: 'somsri', med_id: 'med_s1', med_name: 'Amlodipine 5 mg', status: 'ทานแล้ว', timestamp: '2026-12-30 08:05 น.', note: 'บันทึกโดยคุณพิมพ์' },
+        { id: 'ml_2', member_id: 'somsri', med_id: 'med_s2', med_name: 'Metformin 500 mg', status: 'รอทาน', timestamp: '2026-12-30 18:30 น.', note: 'หลังอาหารเย็น' },
+        { id: 'ml_3', member_id: 'somsri', med_id: 'med_s2', med_name: 'Metformin 500 mg', status: 'ข้ามมื้อ', timestamp: '2026-12-29 18:30 น.', note: 'งดมื้อเย็นตามนัดเจาะเลือด' },
+        { id: 'ml_4', member_id: 'pim', med_id: 'med_p1', med_name: 'Vitamin D3 1000 IU', status: 'ทานแล้ว', timestamp: '2026-12-30 08:30 น.', note: 'พร้อมอาหารเช้า' },
+        { id: 'ml_5', member_id: 'ton', med_id: 'med_t1', med_name: 'Atorvastatin 20 mg', status: 'รอทาน', timestamp: '2026-12-30 21:00 น.', note: 'ก่อนนอน' },
+        { id: 'ml_6', member_id: 'ton', med_id: 'med_t1', med_name: 'Atorvastatin 20 mg', status: 'ลืมทาน', timestamp: '2026-12-28 21:00 น.', note: 'กลับบ้านดึก' },
+        { id: 'ml_7', member_id: 'tonkla', med_id: 'med_k1', med_name: 'Fish Oil Chewable', status: 'รอทาน', timestamp: '2026-12-30 18:00 น.', note: 'หลังอาหารเย็น' }
+      ],
+      notifications: seedNotifications()
+    };
+  }
+
+  function loadDB() {
+    var raw = safeGet(DB_KEY);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.health_records) && Array.isArray(parsed.medications)) {
+          if (!Array.isArray(parsed.notifications)) parsed.notifications = seedNotifications();
+          return parsed;
+        }
+      } catch (_) {}
+    }
+    var initial = seedDB();
+    saveDB(initial);
+    return initial;
+  }
+
+  function saveDB(db) {
+    safeSet(DB_KEY, JSON.stringify(db));
+  }
+
+  function getFamilyMembers() {
+    var defaults = {
+      somsri: { key: 'somsri', memberId: KEY_TO_UUID.somsri, name: 'คุณยายสมศรี วัฒนากูล', shortName: 'คุณยายสมศรี', age: 76, blood: 'O Rh+', allergy: 'Penicillin', conditions: 'ความดันโลหิตสูง, เบาหวานชนิดที่ 2', hospital: 'รพ.สมิติเวช สุขุมวิท', caregiverPrimary: 'คุณพิมพ์ (ลูกสาว)', caregiverBackup: 'คุณต้น (บุตรเขย)' },
+      pim: { key: 'pim', memberId: KEY_TO_UUID.pim, name: 'คุณพิมพ์ วัฒนากูล', shortName: 'คุณพิมพ์', age: 42, blood: 'A Rh+', allergy: 'ไม่มีประวัติแพ้ยา', conditions: 'สุขภาพแข็งแรงดี', hospital: 'รพ.สมิติเวช สุขุมวิท', caregiverPrimary: 'ดูแลตนเอง', caregiverBackup: 'คุณต้น (คู่สมรส)' },
+      ton: { key: 'ton', memberId: KEY_TO_UUID.ton, name: 'คุณต้น วัฒนากูล', shortName: 'คุณต้น', age: 44, blood: 'B Rh+', allergy: 'ไม่มีประวัติแพ้ยา', conditions: 'ไขมันในเลือดสูงเล็กน้อย', hospital: 'รพ.บำรุงราษฎร์', caregiverPrimary: 'ดูแลตนเอง', caregiverBackup: 'คุณพิมพ์ (คู่สมรส)' },
+      tonkla: { key: 'tonkla', memberId: KEY_TO_UUID.tonkla, name: 'น้องต้นกล้า วัฒนากูล', shortName: 'น้องต้นกล้า', age: 10, blood: 'A Rh+', allergy: 'ฝุ่นละออง / ภูมิแพ้อากาศ', conditions: 'ภูมิแพ้อากาศ', hospital: 'รพ.เด็กสมิติเวช', caregiverPrimary: 'คุณพิมพ์ (มารดา)', caregiverBackup: 'คุณต้น (บิดา)' }
+    };
+    var arr = readFamilyStoreMembers();
+    if (Array.isArray(arr)) {
+      arr.forEach(function (m) {
+        if (!m || !m.memberId) return;
+        var k = UUID_TO_KEY[m.memberId];
+        if (k && defaults[k]) {
+          defaults[k].name = m.name || defaults[k].name;
+          defaults[k].shortName = (m.name || defaults[k].name).split(' ')[0];
+          defaults[k].age = m.age || defaults[k].age;
+          defaults[k].blood = m.blood || defaults[k].blood;
+          defaults[k].allergy = m.allergy || defaults[k].allergy;
+          defaults[k].conditions = m.conditions || defaults[k].conditions;
+          defaults[k].hospital = m.hospital || defaults[k].hospital;
+          defaults[k].caregiverPrimary = m.caregiverPrimary || defaults[k].caregiverPrimary;
+          defaults[k].caregiverBackup = m.caregiverBackup || defaults[k].caregiverBackup;
+        } else {
+          defaults[m.memberId] = {
+            key: m.memberId,
+            memberId: m.memberId,
+            name: m.name || 'สมาชิกใหม่',
+            shortName: (m.name || 'สมาชิกใหม่').split(' ')[0],
+            age: m.age || 30,
+            blood: m.blood || 'ไม่ระบุ',
+            allergy: m.allergy || 'ไม่มีประวัติแพ้ยา',
+            conditions: m.conditions || 'สุขภาพแข็งแรงดี',
+            hospital: m.hospital || 'รพ.สมิติเวช สุขุมวิท',
+            caregiverPrimary: m.caregiverPrimary || 'คุณพิมพ์ (ลูกสาว)',
+            caregiverBackup: m.caregiverBackup || 'คุณต้น (คู่สมรส)'
+          };
+        }
+      });
+    }
+    var cgRaw = safeGet(CAREGIVER_MAP_KEY);
+    if (cgRaw) {
+      try {
+        var cgMap = JSON.parse(cgRaw);
+        Object.keys(cgMap).forEach(function (k) {
+          if (defaults[k] && cgMap[k]) {
+            if (cgMap[k].primary) defaults[k].caregiverPrimary = cgMap[k].primary;
+            if (cgMap[k].backup) defaults[k].caregiverBackup = cgMap[k].backup;
+          }
+        });
+      } catch (_) {}
+    }
+    return defaults;
+  }
+
+  function getSelectedMember() {
+    var saved = safeGet(SELECTED_MEMBER_KEY);
+    if (saved) return normalizeMemberKey(saved);
+    var raw = safeGet(FAMILY_STORE_KEY);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && parsed.selectedMemberId) return normalizeMemberKey(parsed.selectedMemberId);
+      } catch (_) {}
+    }
+    return 'somsri';
+  }
+
+  function setSelectedMember(id) {
+    var k = normalizeMemberKey(id);
+    safeSet(SELECTED_MEMBER_KEY, k);
+    var raw = safeGet(FAMILY_STORE_KEY);
+    if (raw) {
+      try {
+        var parsed = JSON.parse(raw);
+        if (parsed && !Array.isArray(parsed) && Array.isArray(parsed.members)) {
+          parsed.selectedMemberId = KEY_TO_UUID[k] || k;
+          safeSet(FAMILY_STORE_KEY, JSON.stringify(parsed));
+        }
+      } catch (_) {}
+    }
+    return k;
+  }
+
+  function getCurrentRole() {
+    var r = safeGet(ACTIVE_ROLE_KEY) || 'owner';
+    return ROLES[r] ? ROLES[r] : ROLES.owner;
+  }
+
+  function setCurrentRole(roleId) {
+    var r = ROLES[roleId] ? roleId : 'owner';
+    safeSet(ACTIVE_ROLE_KEY, r);
+    return ROLES[r];
+  }
+
+  function addHealthRecord(payload) {
+    var role = getCurrentRole();
+    if (!role.canEdit) {
+      return { ok: false, error: 'สิทธิ์ Viewer ไม่สามารถเพิ่มหรือแก้ไขข้อมูลสุขภาพได้' };
+    }
+    var memberKey = normalizeMemberKey(payload.member_id || getSelectedMember());
+    if (!payload.value || !payload.recorded_date || !payload.recorded_time) {
+      return { ok: false, error: 'กรุณากรอกค่าที่วัดได้ วันที่ และเวลาให้ครบถ้วน' };
+    }
+    var db = loadDB();
+    var dup = db.health_records.find(function (r) {
+      return r.member_id === memberKey && r.type === payload.type && r.recorded_date === payload.recorded_date && r.recorded_time === payload.recorded_time && r.value === payload.value;
+    });
+    if (dup) {
+      return { ok: false, error: 'มีบันทึกค่านี้ในวันและเวลาเดียวกันอยู่แล้ว' };
+    }
+    var record = {
+      id: genId('hr'),
+      member_id: memberKey,
+      type: payload.type || 'bp',
+      type_label: payload.type_label || 'ความดันโลหิต',
+      value: payload.value,
+      systolic: payload.systolic || null,
+      diastolic: payload.diastolic || null,
+      pulse: payload.pulse || null,
+      numeric_value: payload.numeric_value || null,
+      unit: payload.unit || '',
+      recorded_date: payload.recorded_date,
+      recorded_time: payload.recorded_time,
+      source: payload.is_clinical ? 'ยืนยันจากคลินิก' : 'บันทึกด้วยตนเอง',
+      is_clinical: !!payload.is_clinical,
+      note: payload.note || ''
+    };
+    db.health_records.unshift(record);
+    saveDB(db);
+    return { ok: true, data: record };
+  }
+
+  function getHealthRecords(memberId, typeFilter) {
+    var k = normalizeMemberKey(memberId || getSelectedMember());
+    var db = loadDB();
+    return db.health_records.filter(function (r) {
+      if (r.member_id !== k) return false;
+      if (typeFilter && typeFilter !== 'all' && r.type !== typeFilter) return false;
+      return true;
+    });
+  }
+
+  function addOrUpdateMedication(payload) {
+    var role = getCurrentRole();
+    if (!role.canEdit) {
+      return { ok: false, error: 'สิทธิ์ Viewer ไม่สามารถเพิ่มหรือแก้ไขรายการยาได้' };
+    }
+    var memberKey = normalizeMemberKey(payload.member_id || getSelectedMember());
+    if (!payload.name || !payload.dose) {
+      return { ok: false, error: 'กรุณาระบุชื่อยาและขนาดยาตามฉลาก' };
+    }
+    var db = loadDB();
+    if (payload.id) {
+      var idx = db.medications.findIndex(function (m) { return m.id === payload.id && m.member_id === memberKey; });
+      if (idx >= 0) {
+        db.medications[idx] = Object.assign({}, db.medications[idx], payload, { member_id: memberKey });
+        saveDB(db);
+        return { ok: true, data: db.medications[idx] };
+      }
+    }
+    var dup = db.medications.find(function (m) {
+      return m.member_id === memberKey && m.name.toLowerCase() === payload.name.toLowerCase() && m.schedule_time === payload.schedule_time;
+    });
+    if (dup) {
+      return { ok: false, error: 'มียาชื่อนี้ในเวลาเดียวกันอยู่แล้ว' };
+    }
+    var med = {
+      id: genId('med'),
+      member_id: memberKey,
+      name: payload.name,
+      dose: payload.dose,
+      form: payload.form || 'ยาเม็ด',
+      schedule_time: payload.schedule_time || '08:00',
+      meal_timing: payload.meal_timing || 'หลังอาหารเช้า',
+      start_date: payload.start_date || '2026-12-30',
+      end_date: payload.end_date || '2027-03-30',
+      instructions: payload.instructions || '',
+      notes: payload.notes || '',
+      stock_qty: Number(payload.stock_qty) || 30,
+      refill_threshold: Number(payload.refill_threshold) || 7,
+      status: 'รอทาน'
+    };
+    db.medications.unshift(med);
+    saveDB(db);
+    return { ok: true, data: med };
+  }
+
+  function getMedications(memberId) {
+    var k = normalizeMemberKey(memberId || getSelectedMember());
+    var db = loadDB();
+    return db.medications.filter(function (m) { return m.member_id === k; });
+  }
+
+  function updateMedicationStatus(medId, memberId, status, note) {
+    var role = getCurrentRole();
+    if (!role.canEdit) {
+      return { ok: false, error: 'สิทธิ์ Viewer ไม่สามารถบันทึกสถานะการทานยาได้' };
+    }
+    var k = normalizeMemberKey(memberId || getSelectedMember());
+    var db = loadDB();
+    var med = db.medications.find(function (m) { return m.id === medId && m.member_id === k; }) || db.medications.find(function (m) { return m.member_id === k; });
+    if (!med) return { ok: false, error: 'ไม่พบรายการยาของสมาชิกนี้' };
+    med.status = status;
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    var log = {
+      id: genId('ml'),
+      member_id: k,
+      med_id: med.id,
+      med_name: med.name + ' ' + med.dose,
+      status: status,
+      timestamp: '2026-12-30 ' + hh + ':' + mm + ' น.',
+      note: note || ('อัปเดตโดย ' + role.label)
+    };
+    db.medication_logs.unshift(log);
+    saveDB(db);
+    return { ok: true, data: log };
+  }
+
+  function getMedicationLogs(memberId, statusFilter) {
+    var k = normalizeMemberKey(memberId || getSelectedMember());
+    var db = loadDB();
+    return db.medication_logs.filter(function (l) {
+      if (l.member_id !== k) return false;
+      if (statusFilter && statusFilter !== 'all' && l.status !== statusFilter) return false;
+      return true;
+    });
+  }
+
+  function restockMedication(medId, memberId, addQty) {
+    var role = getCurrentRole();
+    if (!role.canEdit) {
+      return { ok: false, error: 'สิทธิ์ Viewer ไม่สามารถแก้ไขจำนวนยาคงเหลือได้' };
+    }
+    var k = normalizeMemberKey(memberId || getSelectedMember());
+    var db = loadDB();
+    var med = db.medications.find(function (m) { return m.id === medId && m.member_id === k; });
+    if (!med) return { ok: false, error: 'ไม่พบรายการยา' };
+    med.stock_qty = (Number(med.stock_qty) || 0) + (Number(addQty) || 30);
+    saveDB(db);
+    return { ok: true, data: med };
+  }
+
+  function getNotifications(catFilter) {
+    var db = loadDB();
+    var list = Array.isArray(db.notifications) ? db.notifications : [];
+    if (!catFilter || catFilter === 'all') return list;
+    return list.filter(function (n) { return n.category === catFilter; });
+  }
+
+  function addNotification(payload) {
+    var db = loadDB();
+    if (!Array.isArray(db.notifications)) db.notifications = [];
+    var now = new Date();
+    var hh = String(now.getHours()).padStart(2, '0');
+    var mm = String(now.getMinutes()).padStart(2, '0');
+    var badgeMap = { important: 'สำคัญ', sos: 'ฉุกเฉิน', normal: 'ทั่วไป' };
+    var cat = payload.category || 'normal';
+    var item = {
+      id: genId('nt'),
+      category: cat,
+      badge: payload.badge || badgeMap[cat] || 'ทั่วไป',
+      time: payload.time || (hh + ':' + mm + ' น.'),
+      title: payload.title || 'แจ้งเตือนระบบ',
+      body: payload.body || '',
+      link: payload.link || '../family-care-home/FamilyCareHome.html',
+      linkLabel: payload.linkLabel || 'ดูรายละเอียด',
+      read: false
+    };
+    db.notifications.unshift(item);
+    saveDB(db);
+    return { ok: true, data: item };
+  }
+
+  function markAllNotificationsRead() {
+    var db = loadDB();
+    if (Array.isArray(db.notifications)) {
+      db.notifications.forEach(function (n) { n.read = true; });
+      saveDB(db);
+    }
+    return { ok: true };
+  }
+
+  function assignCaregiver(memberId, primaryLabel, backupLabel) {
+    var role = getCurrentRole();
+    if (!role.canEdit) {
+      return { ok: false, error: 'สิทธิ์ Viewer ไม่สามารถเปลี่ยนแปลงผู้ดูแลได้' };
+    }
+    var k = normalizeMemberKey(memberId || getSelectedMember());
+    var cgMap = {};
+    var raw = safeGet(CAREGIVER_MAP_KEY);
+    if (raw) {
+      try { cgMap = JSON.parse(raw) || {}; } catch (_) {}
+    }
+    cgMap[k] = { primary: primaryLabel, backup: backupLabel };
+    safeSet(CAREGIVER_MAP_KEY, JSON.stringify(cgMap));
+    var members = getFamilyMembers();
+    var prof = members[k] || members.somsri;
+    addNotification({
+      category: 'normal',
+      badge: 'ผู้ดูแล',
+      title: 'อัปเดตผู้ดูแลของ ' + prof.shortName,
+      body: 'ผู้ดูแลหลัก: ' + primaryLabel + ' · ผู้ดูแลสำรอง: ' + backupLabel,
+      link: '../caregiver-assignment/CaregiverAssignment.html',
+      linkLabel: 'ดูการมอบหมาย'
+    });
+    return { ok: true, data: cgMap[k] };
+  }
+
+  global.OonJaiDB = {
+    ROLES: ROLES,
+    normalizeMemberKey: normalizeMemberKey,
+    getFamilyMembers: getFamilyMembers,
+    getSelectedMember: getSelectedMember,
+    setSelectedMember: setSelectedMember,
+    getCurrentRole: getCurrentRole,
+    setCurrentRole: setCurrentRole,
+    addHealthRecord: addHealthRecord,
+    getHealthRecords: getHealthRecords,
+    addOrUpdateMedication: addOrUpdateMedication,
+    getMedications: getMedications,
+    updateMedicationStatus: updateMedicationStatus,
+    getMedicationLogs: getMedicationLogs,
+    restockMedication: restockMedication,
+    getNotifications: getNotifications,
+    addNotification: addNotification,
+    markAllNotificationsRead: markAllNotificationsRead,
+    assignCaregiver: assignCaregiver
+  };
+})(window);
+</script>
+  <script>
+    (function () {
+      const DB = window.OonJaiDB;
+      const STORAGE_KEY = 'oonjai_family_members_v1';
+      const recipient = document.getElementById('care-recipient');
+      const primary = document.getElementById('primary-caregiver');
+      const backup = document.getElementById('backup-caregiver');
+      const summary = document.getElementById('assign-summary');
+      const permBadge = document.getElementById('assign-perm-badge');
+      const err = document.getElementById('assign-error');
+      const errText = document.getElementById('assign-error-text');
+      const loading = document.getElementById('assign-loading');
+      const ok = document.getElementById('assign-success');
+      const saveBtn = document.getElementById('save-assign-btn');
+
+      const nameMap = {
+        pim: 'คุณพิมพ์ (ลูกสาว)',
+        ton: 'คุณต้น (บุตรเขย)',
+        lek: 'คุณน้าเล็ก (รอตอบรับ)',
+        none: 'ไม่มีผู้ดูแลสำรอง'
+      };
+
+      function updateSummary() {
+        err.hidden = true;
+        ok.hidden = true;
+        if (primary.value === backup.value) {
+          errText.textContent = 'ผู้ดูแลหลักและผู้ดูแลสำรองต้องไม่เป็นบุคคลเดียวกัน';
+          err.hidden = false;
+        } else if (primary.value === 'lek') {
+          permBadge.className = 'px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+          permBadge.textContent = 'รอการตอบรับคำเชิญ';
+        } else {
+          permBadge.className = 'px-2.5 py-0.5 rounded-full bg-primary-95 text-on-primary-container font-label text-label-sm';
+          permBadge.textContent = 'สิทธิ์ครบถ้วน (PDPA)';
+        }
+        summary.textContent = 'ผู้ดูแลหลัก: ' + nameMap[primary.value] + ' · ผู้ดูแลสำรอง: ' + nameMap[backup.value];
+      }
+
+      primary.addEventListener('change', updateSummary);
+      backup.addEventListener('change', updateSummary);
+
+      saveBtn.addEventListener('click', () => {
+        err.hidden = true;
+        ok.hidden = true;
+        if (primary.value === backup.value) {
+          errText.textContent = 'ผู้ดูแลหลักและผู้ดูแลสำรองต้องไม่เป็นบุคคลเดียวกัน';
+          err.hidden = false;
+          return;
+        }
+        if (primary.value === 'lek') {
+          errText.textContent = 'ไม่สามารถตั้งสมาชิกที่ยังไม่ตอบรับคำเชิญเป็นผู้ดูแลหลักได้';
+          err.hidden = false;
+          return;
+        }
+
+        loading.hidden = false;
+        setTimeout(() => {
+          const memberKey = recipient.value === 'grandma' ? 'somsri' : recipient.value;
+          const res = DB.assignCaregiver(memberKey, nameMap[primary.value], nameMap[backup.value]);
+          if (!res.ok) {
+            loading.hidden = true;
+            errText.textContent = res.error;
+            err.hidden = false;
+            return;
+          }
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const list = JSON.parse(raw);
+              const idx = Array.isArray(list) ? list.findIndex((m) => m.id === recipient.value) : -1;
+              if (idx >= 0) {
+                list[idx].caregiverPrimary = nameMap[primary.value];
+                list[idx].caregiverBackup = nameMap[backup.value];
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+              }
+            }
+          } catch (e) {}
+          loading.hidden = true;
+          ok.hidden = false;
+        }, 300);
+      });
+    })();
+  </script>
+
+
+</body></html>
