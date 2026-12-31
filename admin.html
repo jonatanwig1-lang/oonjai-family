@@ -228,7 +228,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     // Admin Login & MFA
-    function goToMfa() {
+    async function goToMfa() {
+      const emailEl = document.getElementById('admin-email');
+      const passEl = document.getElementById('admin-passcode');
+      const email = emailEl ? emailEl.value.trim() : '';
+      const pass = passEl ? passEl.value : '';
+      if (!email || !pass) {
+        showAdminToast('กรุณากรอกอีเมลและรหัสผ่านแอดมิน');
+        return;
+      }
+      showAdminToast('กำลังตรวจสอบสิทธิ์กับ Supabase Auth...');
+      const res = await window.AdminCloud.signInAdmin(email, pass);
+      if (!res.ok) {
+        showAdminToast('เข้าสู่ระบบไม่สำเร็จ: ' + res.error);
+        return;
+      }
+      showAdminToast('ยืนยันตัวตนแอดมินสำเร็จ!');
       const roleEl = document.getElementById('admin-role');
       const roleLbl = document.getElementById('selected-role-label');
       const s1 = document.getElementById('login-step-1');
@@ -346,6 +361,52 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         .replace(/"/g, '&quot;');
     }
 
+    const AUTH_KEY = 'oonjai_sb_admin_session';
+    function getSession() {
+      try {
+        const raw = localStorage.getItem(AUTH_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (_) { return null; }
+    }
+    function saveSession(s) {
+      try {
+        if (s) localStorage.setItem(AUTH_KEY, JSON.stringify(s));
+        else localStorage.removeItem(AUTH_KEY);
+      } catch (_) {}
+    }
+    function getAuthToken() {
+      const s = getSession();
+      return (s && s.access_token) ? s.access_token : SB_KEY;
+    }
+    async function signInAdmin(email, password) {
+      try {
+        const res = await fetch(SB_URL + '/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          headers: { 'apikey': SB_KEY, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, password: password })
+        });
+        const data = await res.json().catch(function () { return {}; });
+        if (!res.ok || !data.access_token) {
+          return { ok: false, error: data.error_description || data.msg || data.message || ('HTTP ' + res.status) };
+        }
+        saveSession(data);
+        // Check admin role in profiles
+        const prof = await sbFetch('profiles', 'GET', null, 'id=eq.' + encodeURIComponent(data.user.id) + '&select=app_role,email');
+        if (prof.ok && prof.data && prof.data.length > 0 && prof.data[0].app_role !== 'admin') {
+          saveSession(null);
+          return { ok: false, error: 'บัญชีนี้ไม่มีสิทธิ์ Admin (app_role != admin)' };
+        }
+        return { ok: true, user: data.user };
+      } catch (err) {
+        return { ok: false, error: String(err) };
+      }
+    }
+    function signOutAdmin() {
+      saveSession(null);
+      showAdminToast('ออกจากระบบแอดมินแล้ว');
+      if (global.adminNavigate) global.adminNavigate('admin_login_mfa', '', true);
+    }
+
     async function sbFetch(table, method, body, query) {
       try {
         const url = SB_URL + '/rest/v1/' + table + (query ? '?' + query : '');
@@ -353,7 +414,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           method: method || 'GET',
           headers: {
             'apikey': SB_KEY,
-            'Authorization': 'Bearer ' + SB_KEY,
+            'Authorization': 'Bearer ' + getAuthToken(),
             'Content-Type': 'application/json',
             'Prefer': 'return=representation'
           },
@@ -405,7 +466,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             '<h2 class="font-headline font-bold text-sm text-on-surface">' + esc(title) + '</h2>' +
             '<span class="text-xs text-on-surface-variant">· ' + esc(subtitle) + '</span>' +
           '</div>' +
-          '<button type="button" data-sb-refresh class="px-3 py-1 rounded-full border border-warm-border text-xs font-medium text-primary hover:bg-surface-container">รีเฟรชข้อมูลจริง</button>' +
+          '<div class="flex items-center gap-2">' +
+            (getSession() ? '<span class="text-[11px] text-primary font-medium">' + esc(getSession().user.email) + '</span><button type="button" data-sb-logout class="px-2.5 py-1 rounded-full border border-warm-border text-[11px] text-sos-crimson hover:bg-red-50">ออก</button>' : '<button type="button" data-sb-login class="px-2.5 py-1 rounded-full bg-primary text-on-primary text-[11px] font-medium">เข้าสู่ระบบแอดมิน</button>') +
+            '<button type="button" data-sb-refresh class="px-3 py-1 rounded-full border border-warm-border text-xs font-medium text-primary hover:bg-surface-container">รีเฟรชข้อมูลจริง</button>' +
+          '</div>' +
         '</div>' +
         rowsHtml;
       container.insertBefore(box, container.firstChild);
@@ -425,6 +489,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const planBtn = ev.target.closest('[data-plan-fam]');
         if (planBtn) {
           updateFamilyPlan(planBtn.getAttribute('data-plan-fam'), planBtn.getAttribute('data-plan-val'));
+          return;
+        }
+        if (ev.target.closest('[data-sb-logout]')) {
+          signOutAdmin();
+          return;
+        }
+        if (ev.target.closest('[data-sb-login]')) {
+          if (global.adminNavigate) global.adminNavigate('admin_login_mfa', '', true);
         }
       });
     }
@@ -533,6 +605,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       sbFetch: sbFetch,
       resolveSos: resolveSos,
       updateFamilyPlan: updateFamilyPlan,
+      signInAdmin: signInAdmin,
+      signOutAdmin: signOutAdmin,
+      getSession: getSession,
       hydrateScreen: hydrateScreen
     };
 
