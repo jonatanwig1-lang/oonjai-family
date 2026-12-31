@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="th"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Medication &amp; Appointments — OonJai Family Admin Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'warm-cream': '#FAF8F5',
+        'pure-white': '#FFFFFF',
+        'warm-border': '#EDE8E0',
+        'forest-sage': '#1F5E4B',
+        'terracotta-coral': '#E06A4B',
+        'sos-crimson': '#D9383A',
+        'primary': '#1F5E4B',
+        'primary-pressed': '#174A3B',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#B0F0D7',
+        'on-primary-container': '#002117',
+        'secondary': '#E06A4B',
+        'on-secondary': '#1B1C1A',
+        'secondary-container': '#FFEDE9',
+        'on-secondary-container': '#3C0800',
+        'surface': '#FAF8F5',
+        'on-surface': '#242A27',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F0ED',
+        'surface-container': '#EDE8E0',
+        'on-surface-variant': '#474745',
+        'outline': '#777775',
+        'outline-variant': '#EDE8E0',
+        'success': '#2F7A5B',
+        'on-success': '#FFFFFF',
+        'warning': '#B87928',
+        'on-warning': '#1B1C1A',
+        'warning-container': '#FEF3E2',
+        'on-warning-container': '#4A2E05',
+        'info': '#467A91',
+        'on-info': '#FFFFFF',
+        'info-container': '#E6F1F5',
+        'on-info-container': '#163340',
+        'disabled': '#B9BDB9',
+        'on-disabled': '#242A27',
+        'error': '#D9383A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEB',
+        'on-error-container': '#410004',
+        'primary-10': '#002117',
+        'primary-30': '#0C503E',
+        'primary-90': '#B0F0D7',
+        'primary-95': '#BEFEE5',
+        'secondary-10': '#3C0800',
+        'secondary-90': '#FFDBD2',
+        'secondary-95': '#FFEDE9',
+        'neutral-10': '#242A27',
+        'neutral-30': '#474745',
+        'neutral-50': '#777775',
+        'neutral-90': '#E4E2DF',
+        'neutral-95': '#F2F0ED',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '20px',
+        'card-padding': '20px',
+        'tap-target': '56px',
+      },
+      fontFamily: {
+        'display': ['"Prompt"', 'sans-serif'],
+        'headline': ['"Prompt"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '280ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar Navigation (Shell Parity) -->
+    <aside class="w-64 shrink-0 bg-pure-white border-r border-warm-border min-h-[1024px] flex flex-col justify-between p-5" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-2">
+          <span class="w-10 h-10 rounded-md bg-primary text-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[22px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">shield_with_heart</span>
+          </span>
+          <div>
+            <p data-design-text-token="title-md" class="font-headline text-title-md text-on-surface">OonJai Admin</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Enterprise Portal</p>
+          </div>
+        </a>
+
+        <nav aria-label="Admin Portal Navigation" class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-3 mb-1">ภาพรวม</p>
+            <a href="../admin-dashboard/AdminDashboard.html" class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Main Dashboard</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-3 mb-1">ผู้ใช้งานและการดูแล</p>
+            <a href="../admin-users/AdminUsers.html" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">manage_accounts</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">User Management</span>
+            </a>
+            <a href="../admin-families/AdminFamilies.html" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">diversity_3</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Family Management</span>
+            </a>
+            <a href="../admin-members/AdminMembers.html" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">group</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Member Management</span>
+            </a>
+            <a href="../admin-health-data/AdminHealthData.html" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitor_heart</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Health Data</span>
+            </a>
+            <a href="../admin-meds-appointments/AdminMedsAppointments.html" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT bg-primary text-on-primary">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">medication</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Medication</span>
+            </a>
+            <a href="../admin-meds-appointments/AdminMedsAppointments.html#appointments" onclick="switchTab(&#39;appts&#39;)" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">calendar_month</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Appointments</span>
+            </a>
+            <a href="../admin-documents/AdminDocuments.html" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_shared</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Medical Documents</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-3 mb-1">ความปลอดภัยและฉุกเฉิน</p>
+            <a href="../admin-sos/AdminSosMonitoring.html" class="flex items-center justify-between px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-[20px] text-error" aria-hidden="true">emergency</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">SOS Monitoring</span>
+              </span>
+              <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-error text-on-error font-label text-label-sm tabular-nums">2</span>
+            </a>
+            <a href="../admin-notifications/AdminNotifications.html" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Notifications</span>
+            </a>
+            <a href="../admin-audit-pdpa/AdminAuditPdpa.html" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">policy</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Security &amp; Audit</span>
+            </a>
+            <a href="../admin-audit-pdpa/AdminAuditPdpa.html#pdpa" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fact_check</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">PDPA Consent</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-1">
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant px-3 mb-1">การเงินและระบบ</p>
+            <a href="../admin-billing/AdminBilling.html" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Subscription &amp; Billing</span>
+            </a>
+            <a href="../admin-settings/AdminSettings.html" class="flex items-center gap-3 px-3 py-2 rounded-DEFAULT text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">System Settings</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-warm-border flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-9 h-9 rounded-full bg-primary-95 text-on-primary-container font-label text-label-md inline-flex items-center justify-center shrink-0">นว</span>
+          <div class="min-w-0">
+            <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface">คุณนภา วงศ์สุวรรณ</p>
+            <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Super Admin</p>
+          </div>
+        </div>
+        <a href="../admin-login/AdminLogin.html" aria-label="Sign out" class="w-9 h-9 rounded-full hover:bg-surface-container-low inline-flex items-center justify-center text-on-surface-variant">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="bg-pure-white border-b border-warm-border px-8 py-4 flex items-center justify-between gap-6">
+        <div class="flex items-center gap-4 flex-1 max-w-md">
+          <div class="relative w-full">
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" placeholder="ค้นหาผู้ใช้, ครอบครัว, รหัสเคส SOS หรือ Audit Log..." class="w-full rounded-full border border-warm-border bg-surface-container-low pl-10 pr-4 py-2 font-body text-label-md text-on-surface focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-primary-95 text-on-primary-container">
+            <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">System Health: 99.98%</span>
+          </span>
+          <a href="../admin-sos/AdminSosMonitoring.html" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-error text-on-error">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">emergency</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">2 Active SOS</span>
+          </a>
+        </div>
+      </header>
+
+      <main class="p-8 flex flex-col gap-6">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">การจัดการแจ้งเตือนยาและนัดหมายแพทย์</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+              ติดตามสถานะการส่งแจ้งเตือนรับประทานยาและคิวนัดหมายโรงพยาบาลระดับระบบ (ข้อมูลจำลอง)
+            </p>
+          </div>
+          <div class="flex items-center gap-2 bg-pure-white border border-warm-border rounded-full p-1">
+            <button type="button" id="tab-meds" onclick="switchTab(&#39;meds&#39;)" class="px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md">แจ้งเตือนยา (38,410)</button>
+            <button type="button" id="tab-appts" onclick="switchTab(&#39;appts&#39;)" class="px-4 py-2 rounded-full text-on-surface-variant font-label text-label-md">นัดหมายแพทย์ (3,142)</button>
+          </div>
+        </div>
+
+        <!-- Medication Schedules Panel -->
+        <section id="panel-meds" class="bg-pure-white border border-warm-border rounded-lg p-card-padding shadow-[0_8px_24px_-4px_rgba(27,28,26,0.06),0_2px_6px_-1px_rgba(27,28,26,0.03)]">
+          <header class="flex items-center justify-between mb-4">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">สถานะการแจ้งเตือนรับประทานยาประจำวัน</h2>
+            <span class="px-3 py-1 rounded-full bg-primary-95 text-on-primary-container font-label text-label-sm tabular-nums">Adherence Rate: 87.6%</span>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-warm-border text-on-surface-variant">
+                  <th class="py-3 px-4 font-label text-label-sm">รหัสคิว</th>
+                  <th class="py-3 px-4 font-label text-label-sm">ครอบครัว</th>
+                  <th class="py-3 px-4 font-label text-label-sm">รอบเวลาแจ้งเตือน</th>
+                  <th class="py-3 px-4 font-label text-label-sm">ช่องทาง</th>
+                  <th class="py-3 px-4 font-label text-label-sm">สถานะ</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-warm-border">
+                <tr>
+                  <td class="py-4 px-4 font-mono text-label-md tabular-nums">#MED-8821</td>
+                  <td class="py-4 px-4 font-body text-label-md">ครอบครัวศิริวัฒน์ (คุณยายสมศรี)</td>
+                  <td class="py-4 px-4 font-mono text-label-md tabular-nums">08:00 น. (หลังอาหารเช้า)</td>
+                  <td class="py-4 px-4 font-body text-label-md">Push + LINE OA</td>
+                  <td class="py-4 px-4"><span class="px-3 py-1 rounded-full bg-primary-95 text-on-primary-container font-label text-label-sm">ยืนยันทานแล้ว</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-4 font-mono text-label-md tabular-nums">#MED-8822</td>
+                  <td class="py-4 px-4 font-body text-label-md">ครอบครัวใจดี (คุณตาประสิทธิ์)</td>
+                  <td class="py-4 px-4 font-mono text-label-md tabular-nums">08:30 น. (หลังอาหารเช้า)</td>
+                  <td class="py-4 px-4 font-body text-label-md">Push + SMS สำรอง</td>
+                  <td class="py-4 px-4"><span class="px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">แจ้งเตือนซ้ำครั้งที่ 2</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Appointments Panel -->
+        <section id="panel-appts" hidden class="bg-pure-white border border-warm-border rounded-lg p-card-padding shadow-[0_8px_24px_-4px_rgba(27,28,26,0.06),0_2px_6px_-1px_rgba(27,28,26,0.03)]">
+          <div id="appointments"></div>
+          <header class="flex items-center justify-between mb-4">
+            <h2 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">คิวนัดหมายแพทย์ที่กำลังจะถึง (7 วันข้างหน้า)</h2>
+            <span class="px-3 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm tabular-nums">3,142 นัดหมาย</span>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-warm-border text-on-surface-variant">
+                  <th class="py-3 px-4 font-label text-label-sm">รหัสนัดหมาย</th>
+                  <th class="py-3 px-4 font-label text-label-sm">โรงพยาบาล / แผนก</th>
+                  <th class="py-3 px-4 font-label text-label-sm">วันและเวลา</th>
+                  <th class="py-3 px-4 font-label text-label-sm">แจ้งเตือนผู้ดูแล</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-warm-border">
+                <tr>
+                  <td class="py-4 px-4 font-mono text-label-md tabular-nums">#APT-3104</td>
+                  <td class="py-4 px-4 font-body text-label-md">รพ.รามาธิบดี · คลินิกผู้สูงอายุ</td>
+                  <td class="py-4 px-4 font-mono text-label-md tabular-nums">31 ธ.ค. 2569 · 09:30 น.</td>
+                  <td class="py-4 px-4"><span class="px-3 py-1 rounded-full bg-primary-95 text-on-primary-container font-label text-label-sm">แจ้งเตือนล่วงหน้า 24 ชม. แล้ว</span></td>
+                </tr>
+                <tr>
+                  <td class="py-4 px-4 font-mono text-label-md tabular-nums">#APT-3105</td>
+                  <td class="py-4 px-4 font-body text-label-md">รพ.ศิริราช · อายุรกรรมโรคหัวใจ</td>
+                  <td class="py-4 px-4 font-mono text-label-md tabular-nums">2 ม.ค. 2570 · 10:15 น.</td>
+                  <td class="py-4 px-4"><span class="px-3 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm">ตั้งเวลาส่งล่วงหน้าแล้ว</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function switchTab(tab) {
+      const isMeds = tab === 'meds';
+      document.getElementById('panel-meds').hidden = !isMeds;
+      document.getElementById('panel-appts').hidden = isMeds;
+      document.getElementById('tab-meds').className = isMeds
+        ? 'px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md'
+        : 'px-4 py-2 rounded-full text-on-surface-variant font-label text-label-md';
+      document.getElementById('tab-appts').className = !isMeds
+        ? 'px-4 py-2 rounded-full bg-primary text-on-primary font-label text-label-md'
+        : 'px-4 py-2 rounded-full text-on-surface-variant font-label text-label-md';
+    }
+    function syncTabFromHash() {
+      if (window.location.hash === '#appointments') {
+        switchTab('appts');
+      } else {
+        switchTab('meds');
+      }
+    }
+    window.addEventListener('hashchange', syncTabFromHash);
+    document.addEventListener('DOMContentLoaded', syncTabFromHash);
+  </script>
+
+
+</body></html>
