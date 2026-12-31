@@ -171,8 +171,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <div id="app-root"></div>
   <div id="admin-toast" role="status" aria-live="polite"></div>
 
-  <!-- ==================== GLOBAL ADMIN HANDLERS (100% ORIGINAL STITCH LOGIC) ==================== -->
+  <!-- ==================== GLOBAL ADMIN HANDLERS ==================== -->
   <script>
+    let adminToastTimer = null;
+    function showAdminToast(msg) {
+      const el = document.getElementById('admin-toast');
+      if (!el) return;
+      el.textContent = String(msg || '');
+      el.classList.add('show');
+      if (adminToastTimer) clearTimeout(adminToastTimer);
+      adminToastTimer = setTimeout(function () { el.classList.remove('show'); }, 3000);
+    }
+
     // Family Management
     let currentFamPage = 1;
     function selectFamily(id, name, owner, members, plan) {
@@ -322,6 +332,197 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
   </script>
 
+  <!-- ==================== SUPABASE ADMIN CLOUD LAYER ==================== -->
+  <script>
+  (function (global) {
+    const SB_URL = "https://ntdiubljqovvjdxrgwnk.supabase.co";
+    const SB_KEY = "sb_publishable_Ow9h6P1XOgw_H5eSLUBEuQ_fSqTYhI1";
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function sbFetch(table, method, body, query) {
+      try {
+        const url = SB_URL + '/rest/v1/' + table + (query ? '?' + query : '');
+        const res = await fetch(url, {
+          method: method || 'GET',
+          headers: {
+            'apikey': SB_KEY,
+            'Authorization': 'Bearer ' + SB_KEY,
+            'Content-Type': 'application/json',
+            'Prefer': 'return=representation'
+          },
+          body: body ? JSON.stringify(body) : undefined
+        });
+        if (!res.ok) return { ok: false, status: res.status };
+        const data = await res.json().catch(function () { return []; });
+        return { ok: true, data: data };
+      } catch (err) {
+        return { ok: false, error: String(err) };
+      }
+    }
+
+    async function resolveSos(id) {
+      const res = await sbFetch('sos_alerts', 'PATCH', {
+        status: 'resolved',
+        resolved_at: new Date().toISOString()
+      }, 'id=eq.' + encodeURIComponent(id));
+      if (res.ok) {
+        showAdminToast('ปิดเคส SOS เรียบร้อยแล้ว');
+        hydrateScreen('admin_sos_emergency_monitoring');
+      } else {
+        showAdminToast('ไม่สามารถอัปเดตสถานะ SOS ได้');
+      }
+    }
+
+    async function updateFamilyPlan(id, nextPlan) {
+      const res = await sbFetch('families', 'PATCH', { plan: nextPlan }, 'id=eq.' + encodeURIComponent(id));
+      if (res.ok) {
+        showAdminToast('อัปเดตแพ็กเกจเป็น ' + nextPlan.toUpperCase() + ' แล้ว');
+        hydrateScreen('admin_family_management');
+      }
+    }
+
+    function injectLiveBanner(container, title, subtitle, rowsHtml) {
+      if (!container) return;
+      const old = document.getElementById('sb-live-panel');
+      if (old) old.remove();
+      const box = document.createElement('section');
+      box.id = 'sb-live-panel';
+      box.className = 'mb-6 rounded-xl border border-primary/25 bg-pure-white p-4 shadow-sm';
+      box.innerHTML =
+        '<div class="flex flex-wrap items-center justify-between gap-2 mb-3">' +
+          '<div class="flex items-center gap-2">' +
+            '<span class="w-2.5 h-2.5 rounded-full bg-success animate-pulse"></span>' +
+            '<h2 class="font-headline font-bold text-sm text-on-surface">' + esc(title) + '</h2>' +
+            '<span class="text-xs text-on-surface-variant">· ' + esc(subtitle) + '</span>' +
+          '</div>' +
+          '<button type="button" data-sb-refresh class="px-3 py-1 rounded-full border border-warm-border text-xs font-medium text-primary hover:bg-surface-container">รีเฟรชข้อมูลจริง</button>' +
+        '</div>' +
+        rowsHtml;
+      container.insertBefore(box, container.firstChild);
+      const refBtn = box.querySelector('[data-sb-refresh]');
+      if (refBtn) {
+        refBtn.addEventListener('click', function () {
+          showAdminToast('กำลังดึงข้อมูลล่าสุดจาก Supabase...');
+          hydrateScreen(global.__adminCurrentScreen);
+        });
+      }
+      box.addEventListener('click', function (ev) {
+        const sosBtn = ev.target.closest('[data-resolve-sos]');
+        if (sosBtn) {
+          resolveSos(sosBtn.getAttribute('data-resolve-sos'));
+          return;
+        }
+        const planBtn = ev.target.closest('[data-plan-fam]');
+        if (planBtn) {
+          updateFamilyPlan(planBtn.getAttribute('data-plan-fam'), planBtn.getAttribute('data-plan-val'));
+        }
+      });
+    }
+
+    async function hydrateScreen(screenId) {
+      const main = document.querySelector('#app-root main');
+      if (!main) return;
+
+      if (screenId === 'admin_main_dashboard') {
+        const [fams, mems, recs, sos] = await Promise.all([
+          sbFetch('families', 'GET', null, 'select=id'),
+          sbFetch('family_members', 'GET', null, 'select=id'),
+          sbFetch('health_records', 'GET', null, 'select=id'),
+          sbFetch('sos_alerts', 'GET', null, 'select=id,status')
+        ]);
+        if (!fams.ok) return;
+        const activeSos = (sos.data || []).filter(function (x) { return x.status === 'active'; }).length;
+        const html =
+          '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">' +
+            '<div class="rounded-lg bg-surface-container-low p-2.5"><div class="text-xs text-on-surface-variant">ครอบครัวจริง</div><div class="font-headline font-bold text-lg text-primary">' + (fams.data || []).length + '</div></div>' +
+            '<div class="rounded-lg bg-surface-container-low p-2.5"><div class="text-xs text-on-surface-variant">สมาชิกจริง</div><div class="font-headline font-bold text-lg text-primary">' + (mems.data || []).length + '</div></div>' +
+            '<div class="rounded-lg bg-surface-container-low p-2.5"><div class="text-xs text-on-surface-variant">บันทึกสุขภาพจริง</div><div class="font-headline font-bold text-lg text-primary">' + (recs.data || []).length + '</div></div>' +
+            '<div class="rounded-lg bg-red-50 p-2.5"><div class="text-xs text-sos-crimson">SOS ค้างอยู่</div><div class="font-headline font-bold text-lg text-sos-crimson">' + activeSos + '</div></div>' +
+          '</div>';
+        injectLiveBanner(main, 'ข้อมูลเรียลไทม์จาก Supabase (Live)', 'ซิงก์อัตโนมัติกับแอปฝั่งผู้ใช้', html);
+      } else if (screenId === 'admin_sos_emergency_monitoring') {
+        const sos = await sbFetch('sos_alerts', 'GET', null, 'select=*&order=created_at.desc&limit=10');
+        if (!sos.ok) return;
+        const list = sos.data || [];
+        const html = list.length === 0
+          ? '<div class="text-xs text-on-surface-variant">ยังไม่มีสัญญาณ SOS จริงเข้ามาในฐานข้อมูล (ลองกดปุ่ม SOS จากหน้าผู้ใช้เพื่อทดสอบ)</div>'
+          : '<div class="space-y-2">' + list.map(function (item) {
+              const isActive = item.status === 'active';
+              return '<div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg border ' + (isActive ? 'border-sos-crimson/40 bg-red-50/60' : 'border-warm-border bg-surface-container-low') + '">' +
+                '<div><div class="text-sm font-semibold text-on-surface">' + esc(item.member_name || 'ผู้ใช้งาน') + ' <span class="text-xs font-normal text-on-surface-variant">· ' + esc(item.location_text || '-') + '</span></div>' +
+                '<div class="text-xs text-outline">' + new Date(item.created_at).toLocaleString('th-TH') + ' · สถานะ: ' + (isActive ? 'กำลังแจ้งเหตุ (Active)' : 'ปิดเคสแล้ว (Resolved)') + '</div></div>' +
+                (isActive ? '<button type="button" data-resolve-sos="' + esc(item.id) + '" class="px-3 py-1.5 rounded-lg bg-sos-crimson text-white text-xs font-medium hover:opacity-90">ปิดเคส SOS</button>' : '<span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container text-xs font-medium">เรียบร้อย</span>') +
+              '</div>';
+            }).join('') + '</div>';
+        injectLiveBanner(main, 'เคส SOS จริงจากฐานข้อมูล Supabase (' + list.length + ' รายการ)', 'อัปเดตล่าสุดตอนนี้', html);
+      } else if (screenId === 'admin_family_management') {
+        const fams = await sbFetch('families', 'GET', null, 'select=*&order=created_at.desc&limit=15');
+        if (!fams.ok) return;
+        const list = fams.data || [];
+        const html = list.length === 0
+          ? '<div class="text-xs text-on-surface-variant">ยังไม่มีข้อมูลครอบครัวจริงใน Supabase</div>'
+          : '<div class="space-y-2">' + list.map(function (f) {
+              return '<div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-lg border border-warm-border bg-surface-container-low">' +
+                '<div><div class="text-sm font-semibold text-on-surface">' + esc(f.name) + ' <span class="text-xs font-normal text-on-surface-variant">(' + esc(f.owner_name || '-') + ')</span></div>' +
+                '<div class="text-xs text-outline">แพ็กเกจปัจจุบัน: <strong>' + esc((f.plan || 'free').toUpperCase()) + '</strong></div></div>' +
+                '<div class="flex gap-1.5">' +
+                  '<button type="button" data-plan-fam="' + esc(f.id) + '" data-plan-val="free" class="px-2.5 py-1 rounded border border-warm-border bg-pure-white text-xs">Free</button>' +
+                  '<button type="button" data-plan-fam="' + esc(f.id) + '" data-plan-val="pro" class="px-2.5 py-1 rounded border border-warm-border bg-pure-white text-xs">Pro</button>' +
+                  '<button type="button" data-plan-fam="' + esc(f.id) + '" data-plan-val="family" class="px-2.5 py-1 rounded bg-primary text-on-primary text-xs">Family</button>' +
+                '</div>' +
+              '</div>';
+            }).join('') + '</div>';
+        injectLiveBanner(main, 'รายการครอบครัวจริงจาก Supabase (' + list.length + ' ครอบครัว)', 'คลิกเปลี่ยนแพ็กเกจได้ทันที', html);
+      } else if (screenId === 'admin_member_management') {
+        const mems = await sbFetch('family_members', 'GET', null, 'select=*&order=created_at.desc&limit=15');
+        if (!mems.ok) return;
+        const list = mems.data || [];
+        const html = list.length === 0
+          ? '<div class="text-xs text-on-surface-variant">ยังไม่มีสมาชิกที่เพิ่มจากหน้าผู้ใช้</div>'
+          : '<div class="grid sm:grid-cols-2 gap-2">' + list.map(function (m) {
+              return '<div class="p-2.5 rounded-lg border border-warm-border bg-surface-container-low text-xs"><div class="font-semibold text-sm text-on-surface">' + esc(m.name) + ' (' + esc(m.relation || '-') + ')</div><div class="text-on-surface-variant">สิทธิ์: ' + esc(m.role) + ' · โทร: ' + esc(m.phone || '-') + ' · หมู่เลือด: ' + esc(m.blood_type || '-') + '</div></div>';
+            }).join('') + '</div>';
+        injectLiveBanner(main, 'สมาชิกจริงจาก Supabase (' + list.length + ' คน)', 'ซิงก์จากหน้าเพิ่มสมาชิกฝั่งผู้ใช้', html);
+      } else if (screenId === 'admin_health_data_management') {
+        const recs = await sbFetch('health_records', 'GET', null, 'select=*&order=recorded_at.desc&limit=15');
+        if (!recs.ok) return;
+        const list = recs.data || [];
+        const html = list.length === 0
+          ? '<div class="text-xs text-on-surface-variant">ยังไม่มีบันทึกค่าสุขภาพจริงจากหน้าผู้ใช้</div>'
+          : '<div class="space-y-1.5">' + list.map(function (r) {
+              const val = r.systolic && r.diastolic ? (r.systolic + '/' + r.diastolic + ' mmHg') : (String(r.value || '-') + ' ' + (r.unit || ''));
+              return '<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-xs"><span class="font-medium text-on-surface">' + esc(r.record_type.toUpperCase()) + ': ' + esc(val) + '</span><span class="text-on-surface-variant">' + esc(r.note || '') + ' · ' + new Date(r.recorded_at).toLocaleString('th-TH') + '</span></div>';
+            }).join('') + '</div>';
+        injectLiveBanner(main, 'บันทึกค่าสุขภาพจริงจาก Supabase (' + list.length + ' รายการ)', 'ซิงก์จากแอปฝั่งผู้ใช้', html);
+      } else if (screenId === 'admin_medication_appointments') {
+        const meds = await sbFetch('medications', 'GET', null, 'select=*&order=created_at.desc&limit=15');
+        if (!meds.ok) return;
+        const list = meds.data || [];
+        const html = list.length === 0
+          ? '<div class="text-xs text-on-surface-variant">ยังไม่มีรายการยาจริงที่เพิ่มจากหน้าผู้ใช้</div>'
+          : '<div class="space-y-1.5">' + list.map(function (m) {
+              return '<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-xs"><span class="font-medium text-on-surface">' + esc(m.name) + ' (' + esc(m.dosage || '-') + ')</span><span class="text-on-surface-variant">เวลา: ' + esc(m.schedule_time || '-') + ' · คงเหลือ ' + esc(m.stock_left) + '</span></div>';
+            }).join('') + '</div>';
+        injectLiveBanner(main, 'รายการยาจริงจาก Supabase (' + list.length + ' รายการ)', 'ซิงก์จากแอปฝั่งผู้ใช้', html);
+      }
+    }
+
+    global.AdminCloud = {
+      sbFetch: sbFetch,
+      resolveSos: resolveSos,
+      updateFamilyPlan: updateFamilyPlan,
+      hydrateScreen: hydrateScreen
+    };
+  })(window);
+  </script>
+
   <!-- ==================== 13 STITCH ADMIN SCREENS & SPA ROUTER (NO IFRAMES) ==================== -->
   <script>
   (function () {
@@ -368,6 +569,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!SCREEN_TEMPLATES[screenId]) {
         screenId = DEFAULT_SCREEN;
       }
+      window.__adminCurrentScreen = screenId;
 
       const root = document.getElementById('app-root');
       if (!root) return;
@@ -385,7 +587,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         } catch (e) {}
       }
 
-      // Post-mount screen initialization (sub-tabs & anchor scrolling)
       const params = new URLSearchParams(query || '');
       const section = params.get('section');
       if (screenId === 'admin_medication_appointments') {
@@ -395,6 +596,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         if (targetEl) {
           targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
+      }
+
+      if (window.AdminCloud) {
+        window.AdminCloud.hydrateScreen(screenId);
       }
     }
 
@@ -420,7 +625,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     });
 
-    // Initial boot: open Main Dashboard directly (or hash route if specified)
     const initial = resolveTarget(window.location.hash);
     if (initial) {
       navigate(initial.screenId, initial.query, false);
