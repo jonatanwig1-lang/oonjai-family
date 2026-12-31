@@ -174,17 +174,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <div id="oonjai-toast" role="status" aria-live="polite"></div>
 
-  <!-- Hidden 31-Screen Navigator Drawer (Secret trigger: tap header logo/title 5 times quickly or Ctrl+Shift+M) -->
+  <!-- Hidden 31-Screen Navigator & Cloud Status Drawer (Secret trigger: tap header logo/title 5 times quickly or Ctrl+Shift+M) -->
   <div id="oonjai-dev-drawer" hidden class="fixed inset-0 z-[9998] bg-black/50 flex justify-end">
     <div class="w-full max-w-sm bg-surface h-full shadow-2xl flex flex-col border-l border-outline-variant">
       <div class="px-4 py-3.5 border-b border-outline-variant flex items-center justify-between bg-surface-container-lowest">
         <div>
           <div class="font-headline font-bold text-base text-on-surface">แผนผังหน้าจอทั้งหมด (31 หน้า)</div>
-          <div class="text-xs text-on-surface-variant">OonJai Family · คลิกเพื่อข้ามไปยังหน้าใดก็ได้</div>
+          <div id="oonjai-cloud-status" class="text-xs text-primary font-medium mt-0.5">Supabase · กำลังตรวจสอบการเชื่อมต่อ...</div>
         </div>
         <button id="oonjai-dev-close" type="button" class="w-9 h-9 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface" aria-label="ปิด">
           <span class="material-symbols-outlined">close</span>
         </button>
+      </div>
+      <div class="px-3 pt-3 pb-2 border-b border-outline-variant bg-surface-container-low flex gap-2">
+        <button id="oonjai-sync-now" type="button" class="flex-1 px-3 py-2 rounded-lg bg-primary text-on-primary text-xs font-medium hover:opacity-90">ทดสอบเชื่อมต่อ Supabase</button>
+        <button id="oonjai-test-sos" type="button" class="px-3 py-2 rounded-lg bg-sos-crimson text-white text-xs font-medium hover:opacity-90">ส่ง SOS ทดสอบ</button>
       </div>
       <div class="p-3 overflow-y-auto flex-1">
         <div class="mb-4"><div class="text-xs font-semibold text-primary uppercase tracking-wider px-2 mb-1.5">หน้าหลัก & โหมดฉุกเฉิน (5)</div><div class="space-y-1"><button type="button" data-jump-screen="family_care_home" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>หน้าหลักครอบครัว</span><span class="text-[11px] font-mono text-outline">family_care_home</span></button><button type="button" data-jump-screen="senior_mode_home" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>โหมดผู้สูงอายุ</span><span class="text-[11px] font-mono text-outline">senior_mode_home</span></button><button type="button" data-jump-screen="sos_active" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>สัญญาณฉุกเฉิน SOS</span><span class="text-[11px] font-mono text-outline">sos_active</span></button><button type="button" data-jump-screen="notification_center" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ศูนย์แจ้งเตือน</span><span class="text-[11px] font-mono text-outline">notification_center</span></button><button type="button" data-jump-screen="care_appointments" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ดูแล & นัดหมาย</span><span class="text-[11px] font-mono text-outline">care_appointments</span></button></div></div><div class="mb-4"><div class="text-xs font-semibold text-primary uppercase tracking-wider px-2 mb-1.5">เข้าสู่ระบบ & เริ่มต้นใช้งาน (3)</div><div class="space-y-1"><button type="button" data-jump-screen="login_register" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>เข้าสู่ระบบ / สมัครสมาชิก</span><span class="text-[11px] font-mono text-outline">login_register</span></button><button type="button" data-jump-screen="otp_verification" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ยืนยันรหัส OTP</span><span class="text-[11px] font-mono text-outline">otp_verification</span></button><button type="button" data-jump-screen="welcome_family_setup" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ต้อนรับและตั้งค่าครอบครัว</span><span class="text-[11px] font-mono text-outline">welcome_family_setup</span></button></div></div><div class="mb-4"><div class="text-xs font-semibold text-primary uppercase tracking-wider px-2 mb-1.5">ครอบครัว & สิทธิ์การเข้าถึง (8)</div><div class="space-y-1"><button type="button" data-jump-screen="family_profiles" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ครอบครัวและสิทธิ์การเข้าถึง</span><span class="text-[11px] font-mono text-outline">family_profiles</span></button><button type="button" data-jump-screen="family_member_list" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>รายชื่อสมาชิกครอบครัว</span><span class="text-[11px] font-mono text-outline">family_member_list</span></button><button type="button" data-jump-screen="add_family_member" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>เพิ่มสมาชิกครอบครัว</span><span class="text-[11px] font-mono text-outline">add_family_member</span></button><button type="button" data-jump-screen="member_profile_detail" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ข้อมูลสมาชิกครอบครัว</span><span class="text-[11px] font-mono text-outline">member_profile_detail</span></button><button type="button" data-jump-screen="edit_member_information" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>แก้ไขข้อมูลสมาชิก</span><span class="text-[11px] font-mono text-outline">edit_member_information</span></button><button type="button" data-jump-screen="family_invitation" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>เชิญสมาชิกครอบครัว</span><span class="text-[11px] font-mono text-outline">family_invitation</span></button><button type="button" data-jump-screen="family_permissions_access_control" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>สิทธิ์และการเข้าถึงข้อมูล (PDPA)</span><span class="text-[11px] font-mono text-outline">family_permissions_access_control</span></button><button type="button" data-jump-screen="caregiver_assignment" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>มอบหมายผู้ดูแล</span><span class="text-[11px] font-mono text-outline">caregiver_assignment</span></button></div></div><div class="mb-4"><div class="text-xs font-semibold text-primary uppercase tracking-wider px-2 mb-1.5">สุขภาพ & สัญญาณชีพ (9)</div><div class="space-y-1"><button type="button" data-jump-screen="health_dashboard" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ภาพรวมสุขภาพ</span><span class="text-[11px] font-mono text-outline">health_dashboard</span></button><button type="button" data-jump-screen="health_profile" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>โปรไฟล์สุขภาพ</span><span class="text-[11px] font-mono text-outline">health_profile</span></button><button type="button" data-jump-screen="vital_signs_tracking" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ติดตามสัญญาณชีพ</span><span class="text-[11px] font-mono text-outline">vital_signs_tracking</span></button><button type="button" data-jump-screen="blood_pressure_detail" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>รายละเอียดความดันโลหิต</span><span class="text-[11px] font-mono text-outline">blood_pressure_detail</span></button><button type="button" data-jump-screen="heart_rate_detail" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>รายละเอียดชีพจร</span><span class="text-[11px] font-mono text-outline">heart_rate_detail</span></button><button type="button" data-jump-screen="weight_tracking" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ติดตามน้ำหนักตัว</span><span class="text-[11px] font-mono text-outline">weight_tracking</span></button><button type="button" data-jump-screen="add_health_record" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>บันทึกค่าสุขภาพ</span><span class="text-[11px] font-mono text-outline">add_health_record</span></button><button type="button" data-jump-screen="health_history" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ประวัติสุขภาพ</span><span class="text-[11px] font-mono text-outline">health_history</span></button><button type="button" data-jump-screen="health_trends_reports" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>แนวโน้มและรายงานสุขภาพ</span><span class="text-[11px] font-mono text-outline">health_trends_reports</span></button></div></div><div class="mb-4"><div class="text-xs font-semibold text-primary uppercase tracking-wider px-2 mb-1.5">ระบบยา & การแจ้งเตือนยา (6)</div><div class="space-y-1"><button type="button" data-jump-screen="medication_schedule" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>สุขภาพและตารางยา</span><span class="text-[11px] font-mono text-outline">medication_schedule</span></button><button type="button" data-jump-screen="medication_detail" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>รายละเอียดรายการยา</span><span class="text-[11px] font-mono text-outline">medication_detail</span></button><button type="button" data-jump-screen="add_medication" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>เพิ่มหรือแก้ไขรายการยา</span><span class="text-[11px] font-mono text-outline">add_medication</span></button><button type="button" data-jump-screen="medication_reminder_settings" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ตั้งค่าการแจ้งเตือนยา</span><span class="text-[11px] font-mono text-outline">medication_reminder_settings</span></button><button type="button" data-jump-screen="medication_history" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>ประวัติการทานยา</span><span class="text-[11px] font-mono text-outline">medication_history</span></button><button type="button" data-jump-screen="medication_refill_reminder" class="w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-on-surface hover:bg-surface-container flex items-center justify-between transition-colors"><span>แจ้งเตือนเติมยา</span><span class="text-[11px] font-mono text-outline">medication_refill_reminder</span></button></div></div>
@@ -662,6 +666,216 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   };
 })(window);
 
+  </script>
+
+  <!-- ==================== SUPABASE CLOUD SYNC LAYER ==================== -->
+  <script>
+  (function (global) {
+    const SB_URL = "https://ntdiubljqovvjdxrgwnk.supabase.co";
+    const SB_KEY = "sb_publishable_Ow9h6P1XOgw_H5eSLUBEuQ_fSqTYhI1";
+
+    function headers(extra) {
+      return Object.assign({
+        'apikey': SB_KEY,
+        'Authorization': 'Bearer ' + SB_KEY,
+        'Content-Type': 'application/json',
+        'Prefer': 'return=representation'
+      }, extra || {});
+    }
+
+    async function sbFetch(table, method, body, query) {
+      try {
+        const url = SB_URL + '/rest/v1/' + table + (query ? '?' + query : '');
+        const res = await fetch(url, {
+          method: method || 'GET',
+          headers: headers(),
+          body: body ? JSON.stringify(body) : undefined
+        });
+        if (!res.ok) {
+          const errText = await res.text();
+          console.warn('[OonJaiCloud]', table, res.status, errText);
+          return { ok: false, status: res.status, error: errText };
+        }
+        const data = await res.json().catch(function () { return []; });
+        return { ok: true, data: data };
+      } catch (err) {
+        console.warn('[OonJaiCloud] Offline/Network error:', err);
+        return { ok: false, error: String(err) };
+      }
+    }
+
+    let cachedFamilyId = null;
+    async function ensureDefaultFamily() {
+      if (cachedFamilyId) return cachedFamilyId;
+      const existing = await sbFetch('families', 'GET', null, 'select=id,name&limit=1');
+      if (existing.ok && existing.data && existing.data.length > 0) {
+        cachedFamilyId = existing.data[0].id;
+        return cachedFamilyId;
+      }
+      const created = await sbFetch('families', 'POST', {
+        name: 'ครอบครัววัฒนากูล',
+        owner_name: 'คุณพิมพ์ วัฒนากูล',
+        plan: 'family'
+      });
+      if (created.ok && created.data && created.data.length > 0) {
+        cachedFamilyId = created.data[0].id;
+        return cachedFamilyId;
+      }
+      return null;
+    }
+
+    async function syncHealthRecord(memberKey, rec) {
+      const payload = {
+        record_type: (rec && rec.type) || 'bp',
+        systolic: rec && rec.systolic ? Number(rec.systolic) : null,
+        diastolic: rec && rec.diastolic ? Number(rec.diastolic) : null,
+        value: rec && rec.value != null ? Number(rec.value) : null,
+        unit: (rec && rec.unit) || (rec && rec.type === 'bp' ? 'mmHg' : ''),
+        note: '[' + (memberKey || 'member') + '] ' + ((rec && rec.note) || 'บันทึกจากแอปอุ่นใจ')
+      };
+      const res = await sbFetch('health_records', 'POST', payload);
+      if (res.ok && global.__oonjaiToast) {
+        global.__oonjaiToast('บันทึกค่าสุขภาพขึ้น Supabase แล้ว');
+      }
+      return res;
+    }
+
+    async function syncMedication(memberKey, med) {
+      const payload = {
+        name: (med && med.name) || 'รายการยา',
+        dosage: (med && (med.dosage || med.dose)) || '',
+        schedule_time: (med && (med.time || med.schedule)) || '',
+        instruction: '[' + (memberKey || 'member') + '] ' + ((med && med.instruction) || ''),
+        stock_left: med && med.stock != null ? Number(med.stock) : 30
+      };
+      const res = await sbFetch('medications', 'POST', payload);
+      if (res.ok && global.__oonjaiToast) {
+        global.__oonjaiToast('บันทึกรายการยาขึ้น Supabase แล้ว');
+      }
+      return res;
+    }
+
+    async function syncMedicationLog(memberKey, medId, status) {
+      return sbFetch('medication_logs', 'POST', {
+        status: status || 'taken'
+      });
+    }
+
+    async function syncFamilyMember(member) {
+      const famId = await ensureDefaultFamily();
+      const payload = {
+        family_id: famId,
+        name: (member && member.name) || 'สมาชิกใหม่',
+        relation: (member && member.relation) || '',
+        age: member && member.age ? Number(member.age) : null,
+        role: (member && member.role) || 'member',
+        phone: (member && member.phone) || '',
+        blood_type: (member && member.bloodType) || '',
+        allergies: (member && member.allergy) || ''
+      };
+      const res = await sbFetch('family_members', 'POST', payload);
+      if (res.ok && global.__oonjaiToast) {
+        global.__oonjaiToast('บันทึกสมาชิก "' + payload.name + '" ขึ้น Supabase แล้ว');
+      }
+      return res;
+    }
+
+    let lastSosTime = 0;
+    async function triggerSosAlert(memberName, locationText, force) {
+      const now = Date.now();
+      if (!force && now - lastSosTime < 15000) return { ok: true, skipped: true };
+      lastSosTime = now;
+      const famId = await ensureDefaultFamily();
+      const res = await sbFetch('sos_alerts', 'POST', {
+        family_id: famId,
+        member_name: memberName || 'คุณยายสมศรี วัฒนากูล',
+        location_text: locationText || 'บ้านพัก (กด SOS จากแอปอุ่นใจ แฟมิลี่)',
+        status: 'active'
+      });
+      if (res.ok && global.__oonjaiToast) {
+        global.__oonjaiToast('ส่งสัญญาณฉุกเฉิน SOS ไปยังระบบแอดมินแล้ว');
+      }
+      return res;
+    }
+
+    async function testConnection() {
+      const statusEl = document.getElementById('oonjai-cloud-status');
+      const res = await sbFetch('families', 'GET', null, 'select=id&limit=1');
+      if (res.ok) {
+        if (statusEl) statusEl.textContent = 'Supabase เชื่อมต่อแล้ว · พร้อมซิงก์ข้อมูลจริง';
+        return true;
+      } else {
+        if (statusEl) statusEl.textContent = 'Supabase · รอสร้างตารางใน SQL Editor (ใช้งานแบบออฟไลน์ได้)';
+        return false;
+      }
+    }
+
+    // Wrap OonJaiDB write methods so every save automatically syncs to Supabase
+    if (global.OonJaiDB) {
+      const origAddHealth = global.OonJaiDB.addHealthRecord;
+      if (typeof origAddHealth === 'function') {
+        global.OonJaiDB.addHealthRecord = function (memberKey, rec) {
+          const out = origAddHealth.apply(this, arguments);
+          syncHealthRecord(memberKey, rec);
+          return out;
+        };
+      }
+      const origAddMed = global.OonJaiDB.addOrUpdateMedication;
+      if (typeof origAddMed === 'function') {
+        global.OonJaiDB.addOrUpdateMedication = function (memberKey, med) {
+          const out = origAddMed.apply(this, arguments);
+          syncMedication(memberKey, med);
+          return out;
+        };
+      }
+      const origUpdateMedStatus = global.OonJaiDB.updateMedicationStatus;
+      if (typeof origUpdateMedStatus === 'function') {
+        global.OonJaiDB.updateMedicationStatus = function (memberKey, medId, status) {
+          const out = origUpdateMedStatus.apply(this, arguments);
+          syncMedicationLog(memberKey, medId, status);
+          return out;
+        };
+      }
+    }
+
+    // Intercept localStorage writes to 'oonjai_family_store_v2' to sync newly added family members
+    try {
+      const origSetItem = Storage.prototype.setItem;
+      let prevMemberCount = 0;
+      try {
+        const cur = JSON.parse(localStorage.getItem('oonjai_family_store_v2') || '{}');
+        if (cur && Array.isArray(cur.members)) prevMemberCount = cur.members.length;
+      } catch (_) {}
+      Storage.prototype.setItem = function (k, v) {
+        origSetItem.apply(this, arguments);
+        if (k === 'oonjai_family_store_v2') {
+          try {
+            const parsed = JSON.parse(v);
+            if (parsed && Array.isArray(parsed.members) && parsed.members.length > prevMemberCount) {
+              const newest = parsed.members[parsed.members.length - 1];
+              prevMemberCount = parsed.members.length;
+              syncFamilyMember(newest);
+            } else if (parsed && Array.isArray(parsed.members)) {
+              prevMemberCount = parsed.members.length;
+            }
+          } catch (_) {}
+        }
+      };
+    } catch (_) {}
+
+    global.OonJaiCloud = {
+      url: SB_URL,
+      sbFetch: sbFetch,
+      ensureDefaultFamily: ensureDefaultFamily,
+      syncHealthRecord: syncHealthRecord,
+      syncMedication: syncMedication,
+      syncFamilyMember: syncFamilyMember,
+      triggerSosAlert: triggerSosAlert,
+      testConnection: testConnection
+    };
+
+    setTimeout(testConnection, 600);
+  })(window);
   </script>
 
   <!-- ==================== 31 STITCH SCREENS & SPA ROUTER (NO IFRAMES) ==================== -->
@@ -5295,6 +5509,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       } catch (err) {
         console.error('[OonJai] Screen script error in ' + screenId + ':', err);
       }
+
+      // Auto-send SOS alert to Supabase when entering sos_active screen
+      if (screenId === 'sos_active' && window.OonJaiCloud) {
+        window.OonJaiCloud.triggerSosAlert('คุณยายสมศรี วัฒนากูล', 'ส่งสัญญาณฉุกเฉินจากแอปอุ่นใจ แฟมิลี่', false);
+      }
     }
 
     window.oonjaiNavigate = navigate;
@@ -5326,7 +5545,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     });
 
-    // Secret 5-tap trigger on header title/logo to open 31-Screen Map Drawer
     let tapCount = 0;
     let tapResetTimer = null;
     document.addEventListener('click', function (e) {
@@ -5344,15 +5562,31 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     const devDrawer = document.getElementById('oonjai-dev-drawer');
     const devClose = document.getElementById('oonjai-dev-close');
+    const syncBtn = document.getElementById('oonjai-sync-now');
+    const testSosBtn = document.getElementById('oonjai-test-sos');
 
     function openDevDrawer() {
       if (devDrawer) devDrawer.hidden = false;
+      if (window.OonJaiCloud) window.OonJaiCloud.testConnection();
     }
     function closeDevDrawer() {
       if (devDrawer) devDrawer.hidden = true;
     }
 
     if (devClose) devClose.addEventListener('click', closeDevDrawer);
+    if (syncBtn) {
+      syncBtn.addEventListener('click', async function () {
+        if (!window.OonJaiCloud) return;
+        const ok = await window.OonJaiCloud.testConnection();
+        window.__oonjaiToast(ok ? 'เชื่อมต่อ Supabase สำเร็จ!' : 'ยังไม่พบตารางใน Supabase (กรุณารัน SQL ก่อน)');
+      });
+    }
+    if (testSosBtn) {
+      testSosBtn.addEventListener('click', async function () {
+        if (!window.OonJaiCloud) return;
+        await window.OonJaiCloud.triggerSosAlert('คุณยายสมศรี (ทดสอบ)', 'จุดทดสอบระบบ SOS จากแอป', true);
+      });
+    }
     if (devDrawer) {
       devDrawer.addEventListener('click', function (e) {
         if (e.target === devDrawer) closeDevDrawer();
