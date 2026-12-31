@@ -736,6 +736,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const res = await sbFetch('health_records', 'POST', payload);
       if (res.ok && global.__oonjaiToast) {
         global.__oonjaiToast('บันทึกค่าสุขภาพขึ้น Supabase แล้ว');
+      } else if (!res.ok && global.__oonjaiToast) {
+        global.__oonjaiToast('บันทึก Supabase ไม่สำเร็จ (' + (res.status || 'ERR') + ')');
       }
       return res;
     }
@@ -786,14 +788,22 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (!force && now - lastSosTime < 15000) return { ok: true, skipped: true };
       lastSosTime = now;
       const famId = await ensureDefaultFamily();
-      const res = await sbFetch('sos_alerts', 'POST', {
-        family_id: famId,
+      const payload = {
         member_name: memberName || 'คุณยายสมศรี วัฒนากูล',
         location_text: locationText || 'บ้านพัก (กด SOS จากแอปอุ่นใจ แฟมิลี่)',
         status: 'active'
-      });
+      };
+      if (famId) payload.family_id = famId;
+      const res = await sbFetch('sos_alerts', 'POST', payload);
       if (res.ok && global.__oonjaiToast) {
-        global.__oonjaiToast('ส่งสัญญาณฉุกเฉิน SOS ไปยังระบบแอดมินแล้ว');
+        global.__oonjaiToast('ส่งสัญญาณฉุกเฉิน SOS ไปยังระบบแอดมินแล้ว!');
+      } else if (!res.ok && global.__oonjaiToast) {
+        let detail = res.error || ('HTTP ' + (res.status || 'ERR'));
+        try {
+          const parsed = JSON.parse(res.error);
+          detail = parsed.message || parsed.hint || parsed.details || detail;
+        } catch (_) {}
+        global.__oonjaiToast('ส่ง SOS ไม่สำเร็จ: ' + detail);
       }
       return res;
     }
@@ -910,7 +920,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(function () {
         el.classList.remove('show');
-      }, 3000);
+      }, 5000);
     };
 
     function cleanupListeners() {
@@ -5583,8 +5593,19 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     if (testSosBtn) {
       testSosBtn.addEventListener('click', async function () {
-        if (!window.OonJaiCloud) return;
-        await window.OonJaiCloud.triggerSosAlert('คุณยายสมศรี (ทดสอบ)', 'จุดทดสอบระบบ SOS จากแอป', true);
+        if (!window.OonJaiCloud) {
+          window.__oonjaiToast('ยังโหลดโมดูล Supabase ไม่เสร็จ');
+          return;
+        }
+        testSosBtn.disabled = true;
+        testSosBtn.textContent = 'กำลังส่ง...';
+        window.__oonjaiToast('กำลังส่งสัญญาณ SOS ไปที่ Supabase...');
+        try {
+          await window.OonJaiCloud.triggerSosAlert('คุณยายสมศรี (ทดสอบ)', 'จุดทดสอบระบบ SOS จากแอป', true);
+        } finally {
+          testSosBtn.disabled = false;
+          testSosBtn.textContent = 'ส่ง SOS ทดสอบ';
+        }
       });
     }
     if (devDrawer) {
