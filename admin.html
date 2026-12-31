@@ -444,6 +444,70 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
+    async function approveFeedbackBonus(id) {
+      const res = await sbFetch('feedback_submissions', 'PATCH', {
+        approved: true,
+        approved_at: new Date().toISOString()
+      }, 'id=eq.' + encodeURIComponent(id));
+      if (res.ok) {
+        showAdminToast('อนุมัติโบนัสใช้ฟรี +30 วันเรียบร้อยแล้ว!');
+        hydrateScreen(global.__adminCurrentScreen);
+      } else {
+        showAdminToast('อนุมัติไม่สำเร็จ (เช็กคอลัมน์ approved ในตาราง feedback_submissions)');
+      }
+    }
+
+    function buildFeedbackSummaryHtml(list) {
+      const FEAT_LABEL = {
+        line_notify: 'แจ้งเตือนเข้า LINE',
+        ai_scan: 'AI อ่านซองยา/ใบนัด',
+        pdf_report: 'รายงานสุขภาพ PDF',
+        google_line_login: 'ล็อกอิน Google/LINE',
+        other: 'อื่นๆ'
+      };
+      if (!list || list.length === 0) {
+        return '<div class="text-xs text-on-surface-variant">ยังไม่มีแบบสอบถามจากผู้ใช้งาน (เมื่อลูกค้ากรอกครบ 22 วัน คำตอบจะเด้งมาที่นี่ทันที)</div>';
+      }
+      const avgRating = (list.reduce(function (sum, x) { return sum + Number(x.rating || 0); }, 0) / list.length).toFixed(1);
+      const prices = list.map(function (x) { return Number(x.willing_price || 0); }).filter(function (v) { return v > 0; });
+      const avgPrice = prices.length ? Math.round(prices.reduce(function (s, v) { return s + v; }, 0) / prices.length) : 0;
+      const counts = {};
+      list.forEach(function (x) {
+        const k = x.requested_feature || 'other';
+        counts[k] = (counts[k] || 0) + 1;
+      });
+      let topKey = '-';
+      let topCount = 0;
+      Object.keys(counts).forEach(function (k) {
+        if (counts[k] > topCount) { topCount = counts[k]; topKey = k; }
+      });
+      const topLabel = FEAT_LABEL[topKey] || topKey;
+
+      const kpiHtml =
+        '<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 mb-3 text-center">' +
+          '<div class="rounded-lg bg-surface-container-low p-2"><div class="text-[11px] text-on-surface-variant">คำตอบทั้งหมด</div><div class="font-headline font-bold text-base text-primary">' + list.length + '</div></div>' +
+          '<div class="rounded-lg bg-surface-container-low p-2"><div class="text-[11px] text-on-surface-variant">คะแนนเฉลี่ย</div><div class="font-headline font-bold text-base text-primary">' + avgRating + ' / 5</div></div>' +
+          '<div class="rounded-lg bg-surface-container-low p-2"><div class="text-[11px] text-on-surface-variant">ฟีเจอร์ที่ขอมากสุด</div><div class="font-headline font-bold text-xs text-primary truncate mt-1">' + esc(topLabel) + '</div></div>' +
+          '<div class="rounded-lg bg-surface-container-low p-2"><div class="text-[11px] text-on-surface-variant">ราคาเฉลี่ยที่ยอมจ่าย</div><div class="font-headline font-bold text-base text-primary">฿' + avgPrice + '/ด.</div></div>' +
+        '</div>';
+
+      const rowsHtml = '<div class="space-y-2">' + list.map(function (item) {
+        const isApproved = !!item.approved;
+        const featText = FEAT_LABEL[item.requested_feature] || item.requested_feature || '-';
+        return '<div class="p-3 rounded-xl border border-warm-border bg-surface-container-low flex flex-col gap-1.5">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<div class="text-xs font-semibold text-on-surface">' + esc(item.email || 'สมาชิก') + ' · <span class="text-primary">' + esc(item.rating) + '/5 ดาว</span> · แพ็กเกจที่สนใจ: ' + esc((item.preferred_plan || '-').toUpperCase()) + ' (฿' + esc(item.willing_price || 0) + '/ด.)</div>' +
+            (isApproved
+              ? '<span class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container text-[11px] font-semibold">อนุมัติแล้ว (+30 วัน)</span>'
+              : '<button type="button" data-approve-bonus="' + esc(item.id) + '" class="px-3 py-1 rounded-lg bg-primary text-on-primary text-[11px] font-semibold hover:opacity-90">อนุมัติฟรี +30 วัน</button>') +
+          '</div>' +
+          '<div class="text-xs text-on-surface-variant"><strong>ชอบ:</strong> ' + esc(item.liked_feature || '-') + ' · <strong>ปัญหา:</strong> ' + esc(item.issue_note || '-') + ' · <strong>อยากเพิ่ม:</strong> ' + esc(featText) + '</div>' +
+        '</div>';
+      }).join('') + '</div>';
+
+      return kpiHtml + rowsHtml;
+    }
+
     async function updateFamilyPlan(id, nextPlan) {
       const res = await sbFetch('families', 'PATCH', { plan: nextPlan }, 'id=eq.' + encodeURIComponent(id));
       if (res.ok) {
@@ -493,6 +557,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         }
         if (ev.target.closest('[data-sb-logout]')) {
           signOutAdmin();
+          return;
+        }
+        const bonusBtn = ev.target.closest('[data-approve-bonus]');
+        if (bonusBtn) {
+          approveFeedbackBonus(bonusBtn.getAttribute('data-approve-bonus'));
           return;
         }
         if (ev.target.closest('[data-sb-login]')) {
@@ -598,6 +667,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               return '<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-low text-xs"><span class="font-medium text-on-surface">' + esc(m.name) + ' (' + esc(m.dosage || '-') + ')</span><span class="text-on-surface-variant">เวลา: ' + esc(m.schedule_time || '-') + ' · คงเหลือ ' + esc(m.stock_left) + '</span></div>';
             }).join('') + '</div>';
         injectLiveBanner(main, 'รายการยาจริงจาก Supabase (' + list.length + ' รายการ)', 'ซิงก์จากแอปฝั่งผู้ใช้', html);
+      } else if (screenId === 'admin_subscription_billing' || screenId === 'admin_notification_management') {
+        let fb = await sbFetch('feedback_submissions', 'GET', null, 'select=*&order=submitted_at.desc&limit=50');
+        if (!fb.ok) {
+          fb = await sbFetch('feedback_submissions', 'GET', null, 'select=*&limit=50');
+        }
+        if (!fb.ok) {
+          injectLiveBanner(main, 'วิเคราะห์แบบสอบถาม & อนุมัติโบนัส +30 วัน', 'รอสร้างตาราง feedback_submissions', '<div class="text-xs text-sos-crimson break-all">' + esc(fb.error || 'กรุณารัน SQL สร้างตาราง feedback_submissions ใน Supabase') + '</div>');
+          return;
+        }
+        injectLiveBanner(main, 'วิเคราะห์แบบสอบถามผู้ใช้ & อนุมัติโบนัสฟรี +30 วัน', 'ข้อมูลจริงจาก Supabase', buildFeedbackSummaryHtml(fb.data || []));
       }
     }
 
@@ -605,6 +684,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       sbFetch: sbFetch,
       resolveSos: resolveSos,
       updateFamilyPlan: updateFamilyPlan,
+      approveFeedbackBonus: approveFeedbackBonus,
       signInAdmin: signInAdmin,
       signOutAdmin: signOutAdmin,
       getSession: getSession,
