@@ -359,7 +359,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           },
           body: body ? JSON.stringify(body) : undefined
         });
-        if (!res.ok) return { ok: false, status: res.status };
+        if (!res.ok) {
+          const errText = await res.text().catch(function () { return ''; });
+          return { ok: false, status: res.status, error: errText };
+        }
         const data = await res.json().catch(function () { return []; });
         return { ok: true, data: data };
       } catch (err) {
@@ -437,7 +440,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           sbFetch('health_records', 'GET', null, 'select=id'),
           sbFetch('sos_alerts', 'GET', null, 'select=id,status')
         ]);
-        if (!fams.ok) return;
+        if (!fams.ok) {
+          injectLiveBanner(main, 'ไม่สามารถดึงข้อมูลสรุปจาก Supabase ได้', 'HTTP ' + (fams.status || 'ERR'), '<div class="text-xs text-sos-crimson break-all">' + esc(fams.error || 'ตรวจสอบตารางและสิทธิ์ใน Supabase') + '</div>');
+          return;
+        }
         const activeSos = (sos.data || []).filter(function (x) { return x.status === 'active'; }).length;
         const html =
           '<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">' +
@@ -448,8 +454,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           '</div>';
         injectLiveBanner(main, 'ข้อมูลเรียลไทม์จาก Supabase (Live)', 'ซิงก์อัตโนมัติกับแอปฝั่งผู้ใช้', html);
       } else if (screenId === 'admin_sos_emergency_monitoring') {
-        const sos = await sbFetch('sos_alerts', 'GET', null, 'select=*&order=created_at.desc&limit=10');
-        if (!sos.ok) return;
+        let sos = await sbFetch('sos_alerts', 'GET', null, 'select=*&order=created_at.desc&limit=10');
+        if (!sos.ok) {
+          sos = await sbFetch('sos_alerts', 'GET', null, 'select=*&limit=10');
+        }
+        if (!sos.ok) {
+          injectLiveBanner(main, 'ไม่สามารถดึงข้อมูล SOS จาก Supabase ได้', 'HTTP ' + (sos.status || 'ERR'), '<div class="text-xs text-sos-crimson break-all">' + esc(sos.error || 'ตรวจสอบตาราง sos_alerts และสิทธิ์ RLS ใน Supabase') + '</div>');
+          return;
+        }
         const list = sos.data || [];
         const html = list.length === 0
           ? '<div class="text-xs text-on-surface-variant">ยังไม่มีสัญญาณ SOS จริงเข้ามาในฐานข้อมูล (ลองกดปุ่ม SOS จากหน้าผู้ใช้เพื่อทดสอบ)</div>'
@@ -464,7 +476,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         injectLiveBanner(main, 'เคส SOS จริงจากฐานข้อมูล Supabase (' + list.length + ' รายการ)', 'อัปเดตล่าสุดตอนนี้', html);
       } else if (screenId === 'admin_family_management') {
         const fams = await sbFetch('families', 'GET', null, 'select=*&order=created_at.desc&limit=15');
-        if (!fams.ok) return;
+        if (!fams.ok) {
+          injectLiveBanner(main, 'ไม่สามารถดึงข้อมูลสรุปจาก Supabase ได้', 'HTTP ' + (fams.status || 'ERR'), '<div class="text-xs text-sos-crimson break-all">' + esc(fams.error || 'ตรวจสอบตารางและสิทธิ์ใน Supabase') + '</div>');
+          return;
+        }
         const list = fams.data || [];
         const html = list.length === 0
           ? '<div class="text-xs text-on-surface-variant">ยังไม่มีข้อมูลครอบครัวจริงใน Supabase</div>'
@@ -520,6 +535,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       updateFamilyPlan: updateFamilyPlan,
       hydrateScreen: hydrateScreen
     };
+
+    setInterval(function () {
+      const s = global.__adminCurrentScreen;
+      if (s === 'admin_sos_emergency_monitoring' || s === 'admin_main_dashboard') {
+        hydrateScreen(s);
+      }
+    }, 5000);
   })(window);
   </script>
 
