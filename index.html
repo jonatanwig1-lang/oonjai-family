@@ -174,6 +174,79 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <div id="oonjai-toast" role="status" aria-live="polite"></div>
 
+  <!-- Day-22 Feedback Survey Modal (+30 Days Free Bonus) -->
+  <div id="oonjai-survey-modal" hidden class="fixed inset-0 z-[9996] bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-md max-h-[90vh] overflow-y-auto bg-pure-white border border-warm-border rounded-2xl p-5 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container text-[11px] font-semibold mb-1.5">โบนัสพิเศษ · ใช้ฟรีต่ออีก 30 วัน</span>
+          <h2 class="font-headline font-bold text-lg text-on-surface">ขอบคุณที่ดูแลครอบครัวกับอุ่นใจมา 22 วัน!</h2>
+          <p class="text-xs text-on-surface-variant mt-0.5">กรอกแบบสอบถามสั้นๆ ครบทุกข้อ รับสิทธิ์ใช้ฟรีเพิ่มอีก 30 วันทันที</p>
+        </div>
+        <button id="oonjai-survey-close" type="button" class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center shrink-0" aria-label="ปิด">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="oonjai-survey-form" class="flex flex-col gap-3 text-sm">
+        <div>
+          <label class="block font-label font-semibold text-xs text-on-surface mb-1">1. ความพึงพอใจโดยรวม (1–5 ดาว) *</label>
+          <div id="survey-stars" class="flex gap-1.5">
+            <button type="button" data-star="1" class="w-10 h-10 rounded-lg border border-warm-border bg-surface text-base">1</button>
+            <button type="button" data-star="2" class="w-10 h-10 rounded-lg border border-warm-border bg-surface text-base">2</button>
+            <button type="button" data-star="3" class="w-10 h-10 rounded-lg border border-warm-border bg-surface text-base">3</button>
+            <button type="button" data-star="4" class="w-10 h-10 rounded-lg border border-warm-border bg-surface text-base">4</button>
+            <button type="button" data-star="5" class="w-10 h-10 rounded-lg border border-warm-border bg-surface text-base">5</button>
+          </div>
+          <input id="survey-rating" type="hidden" value="0">
+        </div>
+
+        <div>
+          <label for="survey-liked" class="block font-label font-semibold text-xs text-on-surface mb-1">2. ฟีเจอร์ที่ชอบที่สุด *</label>
+          <input id="survey-liked" type="text" required placeholder="เช่น ตารางเตือนยา / โหมดผู้สูงอายุ / SOS" class="w-full px-3 py-2 rounded-lg border border-warm-border bg-surface text-xs">
+        </div>
+
+        <div>
+          <label for="survey-issue" class="block font-label font-semibold text-xs text-on-surface mb-1">3. ปัญหาที่เจอหรือจุดที่ควรปรับปรุง *</label>
+          <textarea id="survey-issue" rows="2" required placeholder="เช่น ปุ่มกดเล็กไป / หาเมนูไม่เจอ / ไม่มีปัญหา" class="w-full px-3 py-2 rounded-lg border border-warm-border bg-surface text-xs"></textarea>
+        </div>
+
+        <div>
+          <label for="survey-feature" class="block font-label font-semibold text-xs text-on-surface mb-1">4. ฟีเจอร์ที่อยากให้เพิ่มในอนาคต *</label>
+          <select id="survey-feature" required class="w-full px-3 py-2 rounded-lg border border-warm-border bg-surface text-xs">
+            <option value="">-- เลือกฟีเจอร์ที่อยากได้มากที่สุด --</option>
+            <option value="line_notify">แจ้งเตือนกินยา / SOS เข้า LINE อัตโนมัติ</option>
+            <option value="ai_scan">ถ่ายรูปซองยา / ใบนัดให้ AI อ่าน</option>
+            <option value="pdf_report">ดาวน์โหลดรายงานสุขภาพเป็น PDF ไปหาหมอ</option>
+            <option value="google_line_login">ล็อกอินด้วย Google / LINE ในคลิกเดียว</option>
+            <option value="other">อื่นๆ</option>
+          </select>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label for="survey-plan" class="block font-label font-semibold text-xs text-on-surface mb-1">5. แพ็กเกจที่สนใจ *</label>
+            <select id="survey-plan" required class="w-full px-3 py-2 rounded-lg border border-warm-border bg-surface text-xs">
+              <option value="free">Free (ฟรี)</option>
+              <option value="pro">Pro (โปร)</option>
+              <option value="family">Family (แฟมิลี่)</option>
+            </select>
+          </div>
+          <div>
+            <label for="survey-price" class="block font-label font-semibold text-xs text-on-surface mb-1">ราคาที่คุ้มค่า (บาท/ด.) *</label>
+            <input id="survey-price" type="number" min="0" required placeholder="เช่น 99" class="w-full px-3 py-2 rounded-lg border border-warm-border bg-surface text-xs">
+          </div>
+        </div>
+
+        <div id="survey-error" hidden class="text-xs text-sos-crimson bg-red-50 rounded-lg px-3 py-2"></div>
+
+        <button id="survey-submit-btn" type="submit" class="w-full min-h-[48px] rounded-xl bg-primary text-on-primary font-label font-semibold text-sm hover:bg-primary-pressed mt-1">
+          ส่งคำตอบ &amp; รับโบนัสฟรี 30 วัน
+        </button>
+      </form>
+    </div>
+  </div>
+
   <!-- Plan Feature Gate Modal (shown only when a screen requires Pro / Family) -->
   <div id="oonjai-plan-lock" hidden class="fixed inset-0 z-[9995] bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4">
     <div class="w-full max-w-sm bg-pure-white border border-warm-border rounded-2xl p-6 shadow-2xl text-center flex flex-col gap-4">
@@ -215,6 +288,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex gap-2">
           <button id="oonjai-sync-now" type="button" class="flex-1 px-3 py-2 rounded-lg bg-primary text-on-primary text-xs font-medium hover:opacity-90">ทดสอบเชื่อมต่อ Supabase</button>
           <button id="oonjai-test-sos" type="button" class="px-3 py-2 rounded-lg bg-sos-crimson text-white text-xs font-medium hover:opacity-90">ส่ง SOS ทดสอบ</button>
+          <button id="oonjai-test-survey" type="button" class="px-2.5 py-2 rounded-lg border border-warm-border bg-white text-primary text-xs font-medium hover:bg-surface-container">ทดสอบแบบสอบถาม</button>
         </div>
         <div id="oonjai-auth-box" class="flex gap-1.5 items-center pt-1">
           <input id="oonjai-auth-email" type="email" placeholder="อีเมล" class="flex-1 min-w-0 px-2 py-1.5 rounded border border-outline-variant bg-white text-xs" />
@@ -5905,6 +5979,116 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
     }
     const logoutBtn = document.getElementById('oonjai-logout-btn');
+    
+    // === Day-22 Feedback Survey (+30 Days Free Bonus) ===
+    const FIRST_LOGIN_KEY = 'oonjai_first_login_at';
+    const SURVEY_DONE_KEY = 'oonjai_survey_done_v1';
+    const BONUS_UNTIL_KEY = 'oonjai_bonus_until';
+
+    function openSurveyModal() {
+      const m = document.getElementById('oonjai-survey-modal');
+      if (m) m.hidden = false;
+    }
+    function closeSurveyModal() {
+      const m = document.getElementById('oonjai-survey-modal');
+      if (m) m.hidden = true;
+    }
+    function checkDay22Survey() {
+      try {
+        const sess = window.OonJaiCloud && window.OonJaiCloud.getUserSession ? window.OonJaiCloud.getUserSession() : null;
+        if (!sess || !sess.access_token) return;
+        if (localStorage.getItem(SURVEY_DONE_KEY) === '1') return;
+        let firstTs = Number(localStorage.getItem(FIRST_LOGIN_KEY) || '0');
+        if (!firstTs) {
+          firstTs = Date.now();
+          localStorage.setItem(FIRST_LOGIN_KEY, String(firstTs));
+        }
+        const daysUsed = (Date.now() - firstTs) / (1000 * 60 * 60 * 24);
+        if (daysUsed >= 22) {
+          openSurveyModal();
+        }
+      } catch (_) {}
+    }
+
+    const surveyCloseBtn = document.getElementById('oonjai-survey-close');
+    const surveyForm = document.getElementById('oonjai-survey-form');
+    const surveyStars = document.getElementById('survey-stars');
+    const surveyRating = document.getElementById('survey-rating');
+    const surveyError = document.getElementById('survey-error');
+    const testSurveyBtn = document.getElementById('oonjai-test-survey');
+
+    if (surveyCloseBtn) surveyCloseBtn.addEventListener('click', closeSurveyModal);
+    if (testSurveyBtn) {
+      testSurveyBtn.addEventListener('click', function () {
+        closeDevDrawer();
+        openSurveyModal();
+      });
+    }
+    if (surveyStars && surveyRating) {
+      surveyStars.addEventListener('click', function (ev) {
+        const b = ev.target.closest('[data-star]');
+        if (!b) return;
+        const val = Number(b.getAttribute('data-star'));
+        surveyRating.value = String(val);
+        surveyStars.querySelectorAll('[data-star]').forEach(function (el) {
+          const active = Number(el.getAttribute('data-star')) <= val;
+          el.className = active
+            ? 'w-10 h-10 rounded-lg border border-primary bg-primary text-on-primary font-bold text-base'
+            : 'w-10 h-10 rounded-lg border border-warm-border bg-surface text-base';
+        });
+      });
+    }
+    if (surveyForm) {
+      surveyForm.addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        if (surveyError) surveyError.hidden = true;
+        const rating = Number((surveyRating && surveyRating.value) || '0');
+        const liked = (document.getElementById('survey-liked').value || '').trim();
+        const issue = (document.getElementById('survey-issue').value || '').trim();
+        const feature = (document.getElementById('survey-feature').value || '').trim();
+        const plan = (document.getElementById('survey-plan').value || '').trim();
+        const price = Number((document.getElementById('survey-price').value || '0'));
+
+        if (rating < 1 || !liked || !issue || !feature || !plan || Number.isNaN(price)) {
+          if (surveyError) {
+            surveyError.textContent = 'กรุณากรอกและให้คะแนนครบทุกข้อเพื่อรับโบนัสใช้ฟรี 30 วันครับ';
+            surveyError.hidden = false;
+          }
+          return;
+        }
+
+        const btn = document.getElementById('survey-submit-btn');
+        if (btn) { btn.disabled = true; btn.textContent = 'กำลังบันทึก...'; }
+        try {
+          const sess = window.OonJaiCloud && window.OonJaiCloud.getUserSession ? window.OonJaiCloud.getUserSession() : null;
+          const payload = {
+            user_id: (sess && sess.user && sess.user.id) || null,
+            email: (sess && sess.user && sess.user.email) || '',
+            rating: rating,
+            liked_feature: liked,
+            issue_note: issue,
+            requested_feature: feature,
+            preferred_plan: plan,
+            willing_price: price,
+            bonus_days: 30
+          };
+          if (window.OonJaiCloud && window.OonJaiCloud.sbFetch) {
+            await window.OonJaiCloud.sbFetch('feedback_submissions', 'POST', payload);
+          }
+          const bonusUntil = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+          try {
+            localStorage.setItem(SURVEY_DONE_KEY, '1');
+            localStorage.setItem(BONUS_UNTIL_KEY, bonusUntil);
+          } catch (_) {}
+          closeSurveyModal();
+          window.__oonjaiToast('ขอบคุณสำหรับความคิดเห็น! ได้รับโบนัสใช้งานฟรีต่ออีก 30 วันแล้ว');
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = 'ส่งคำตอบ & รับโบนัสฟรี 30 วัน'; }
+        }
+      });
+    }
+
+    setTimeout(checkDay22Survey, 1500);
     const lockHomeBtn = document.getElementById('oonjai-lock-home');
     const lockRecheckBtn = document.getElementById('oonjai-lock-recheck');
     if (lockHomeBtn) {
